@@ -1,4 +1,13 @@
-﻿# Changelog — LifeHub
+﻿## [1.1.0] — 2026-12-28
+
+### Added
+- **Installable PWA Support:** Added `public/manifest.json`, `public/sw.js` (network-first shell cache), and `public/icon.svg` matching the obsidian navy & pastel theme for Android/iPhone home-screen install.
+- **Service Worker Registration:** Registered `./sw.js` gracefully on live HTTPS hosts.
+
+### Fixed
+- **Smart Capture Placeholder Clip:** Added `min-h-[30px] leading-normal py-0.5` so the textarea placeholder never clips vertically.
+- **Docs Sync:** Updated version badge to `v1.1`.
+# Changelog — LifeHub
 
 All notable changes to **LifeHub** (`https://althaf-lifehub.web.app`) are documented in this file.
 
@@ -19,3 +28,4 @@ All notable changes to **LifeHub** (`https://althaf-lifehub.web.app`) are docume
 - Deployed live to Firebase Hosting (`althaf-lifehub`, Spark free tier) at `https://althaf-lifehub.web.app`.
 - Published owner-only Firestore rules (`request.auth.uid == userId`).
 - Added `.gitignore` to exclude `firebase-debug.log` and `.firebase/` before pushing cleanly to `Althaf-Kharim/Althaf-Life-Hub`.
+

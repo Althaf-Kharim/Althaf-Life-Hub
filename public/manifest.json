@@ -1,0 +1,17 @@
+﻿{
+  "name": "LifeHub — Personal Notes & Organizer",
+  "short_name": "LifeHub",
+  "description": "Personal notes, Quick Inbox, Tasks & Calendar, Poetry, Journal, and Finance tracker.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060911",
+  "theme_color": "#060911",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
