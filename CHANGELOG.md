@@ -2,6 +2,10 @@
 ### Added
 - Automated Firebase Hosting deployment via GitHub Actions (`.github/workflows/firebase-hosting.yml`) on every push to `main` using `FIREBASE_SERVICE_ACCOUNT`.
 
+## [1.1.1] - 2026-12-28
+### Added
+- Automated Firebase Hosting deployment via GitHub Actions (`.github/workflows/firebase-hosting.yml`) on every push to `main` using `FIREBASE_SERVICE_ACCOUNT`.
+
 ## [1.1.0] — 2026-12-28
 
 ### Added
@@ -32,5 +36,6 @@ All notable changes to **LifeHub** (`https://althaf-lifehub.web.app`) are docume
 - Deployed live to Firebase Hosting (`althaf-lifehub`, Spark free tier) at `https://althaf-lifehub.web.app`.
 - Published owner-only Firestore rules (`request.auth.uid == userId`).
 - Added `.gitignore` to exclude `firebase-debug.log` and `.firebase/` before pushing cleanly to `Althaf-Kharim/Althaf-Life-Hub`.
+
 
 
