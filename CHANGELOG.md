@@ -1,4 +1,11 @@
-﻿## [1.2.0] - 2026-12-28
+﻿## [1.3.0] - 2026-12-28
+### Changed
+- Removed all default demo/seed data completely (`lifehub_state_v3` clean start across Inbox, Tasks, Poetry, Journal, Finance, and Daily Scratchpad); renamed reset action to Clear all local data.
+- Upgraded header Google Sign-in button with multi-color Google G icon and visible mobile label synced with Firebase Auth.
+- Smoothed transitions across tab switches, swipe spring-back physics, and button/card micro-interactions.
+- Switched service worker (`public/sw.js`) to network-first caching (`lifehub-v1.3`) so updates appear immediately.
+
+## [1.2.0] - 2026-12-28
 ### Added
 - Visible Google Account sign-in / profile avatar button in the sticky top header (desktop & mobile) synced live with Firebase Auth.
 - Horizontal swipe gestures on mobile to switch between all 6 main tabs with subtle haptic feedback.
@@ -52,6 +59,7 @@ All notable changes to **LifeHub** (`https://althaf-lifehub.web.app`) are docume
 - Deployed live to Firebase Hosting (`althaf-lifehub`, Spark free tier) at `https://althaf-lifehub.web.app`.
 - Published owner-only Firestore rules (`request.auth.uid == userId`).
 - Added `.gitignore` to exclude `firebase-debug.log` and `.firebase/` before pushing cleanly to `Althaf-Kharim/Althaf-Life-Hub`.
+
 
 
 
