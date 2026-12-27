@@ -1,0 +1,21 @@
+﻿# Changelog — LifeHub
+
+All notable changes to **LifeHub** (`https://althaf-lifehub.web.app`) are documented in this file.
+
+## [1.0.0] — 2026-12-28
+
+### Added
+- **Function 1 — App Shell & Today Dashboard:** Responsive sidebar (desktop) and bottom nav (mobile), global instant search (`Ctrl+K` / `Cmd+K`), 6 core tabs, and Today KPIs.
+- **Theme Upgrade:** Glossy, fluid glassmorphism with obsidian black & midnight navy dark theme (default) and light pastel accents, plus toggleable Light pastel mode.
+- **Function 2 — Smart Capture & Voice-to-Note:** Auto-routes URLs, dated tasks, `₹` amounts, and `#poem` / `#journal` tags. Includes live Speech-to-Text (`Speak`) and session audio clip recording (`Clip`).
+- **Function 3 — Quick Inbox & Daily Scratchpad:** Link preview cards with copy URL, pin/unpin, type/date/tag filters, autosaving day-by-day scratchpad, and one-tap Move to Task / Poem / Journal.
+- **Function 4 — Tasks & Calendar:** Inbuilt Month and Week calendar grids, click-any-date detail panel & quick add, optional contact field, and one-tap Add to Google Calendar links.
+- **Function 5 — Poetry & Personal Journal:** Distraction-free split editors, live autosave, draft/finished status toggle, mood pills, live line/word counts, theme tag filter (Poetry), and monthly filter (Journal).
+- **Function 6 — Finance Tracker:** Monthly `₹` totals, category breakdown bars, category filters, receipt/UPI screenshot attachments, CSV import, and copyable free Google Apps Script Gmail bank/UPI alert parser.
+- **Function 7 — Cross-Linking & Memories:** Same-date auto-links inside Journal, manual link picker, full-screen receipt lightbox, and On This Day memory card with shuffle on Today.
+- **Function 8 — Google Sync & Backup:** Firebase Google Sign-In and real-time Cloud Firestore sync (`lifehub_users/{uid}/data/main`), JSON backup/restore, Finance CSV export, and demo reset.
+
+### Security & Deployment
+- Deployed live to Firebase Hosting (`althaf-lifehub`, Spark free tier) at `https://althaf-lifehub.web.app`.
+- Published owner-only Firestore rules (`request.auth.uid == userId`).
+- Added `.gitignore` to exclude `firebase-debug.log` and `.firebase/` before pushing cleanly to `Althaf-Kharim/Althaf-Life-Hub`.
