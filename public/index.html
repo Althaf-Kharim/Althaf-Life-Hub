@@ -1,0 +1,4057 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090F" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="LifeHub" />
+  <title>LifeHub — Personal Notes & Organizer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Light Pastel Glass Theme */
+    :root {
+      --bg-canvas: #F3F5FC;
+      --bg-canvas-2: #EBF0FA;
+      --bg-sidebar: rgba(255, 255, 255, 0.62);
+      --bg-card: rgba(255, 255, 255, 0.72);
+      --bg-card-hover: rgba(255, 255, 255, 0.90);
+      --bg-subtle: rgba(226, 232, 248, 0.55);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --specular: rgba(255, 255, 255, 0.85);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #7C8AA0;
+
+      /* Pastel Accent Suite */
+      --accent: #4F63D2;
+      --accent-2: #0D9488;
+      --accent-rose: #DB5C8D;
+      --accent-amber: #C98A1A;
+      --accent-soft: rgba(79, 99, 210, 0.11);
+      --mint-soft: rgba(13, 148, 136, 0.11);
+      --rose-soft: rgba(219, 92, 141, 0.12);
+      --amber-soft: rgba(201, 138, 26, 0.12);
+      --btn-grad: linear-gradient(135deg, #4F63D2 0%, #6D5CE7 55%, #0D9488 100%);
+      --btn-text: #FFFFFF;
+      --shadow-card: 0 10px 30px -12px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --shadow-glow: 0 0 0 1px rgba(79, 99, 210, 0.28), 0 16px 40px -12px rgba(79, 99, 210, 0.22);
+      --orb-1: rgba(147, 197, 253, 0.45);
+      --orb-2: rgba(249, 168, 212, 0.34);
+      --orb-3: rgba(153, 246, 228, 0.38);
+    }
+
+    /* Obsidian Black + Midnight Navy + Light Pastel Dark Theme (Default) */
+    .dark {
+      --bg-canvas: #060911;
+      --bg-canvas-2: #0B1120;
+      --bg-sidebar: rgba(10, 15, 29, 0.68);
+      --bg-card: rgba(15, 23, 42, 0.56);
+      --bg-card-hover: rgba(22, 33, 58, 0.72);
+      --bg-subtle: rgba(30, 41, 68, 0.46);
+      --border: rgba(191, 219, 254, 0.10);
+      --border-strong: rgba(191, 219, 254, 0.18);
+      --specular: rgba(226, 232, 255, 0.12);
+      --text-primary: #F1F5FF;
+      --text-secondary: #A9B7D0;
+      --text-muted: #6C7B99;
+
+      /* Luminous Light Pastel Accents on Deep Navy/Black */
+      --accent: #B4C6FF;       /* pastel periwinkle */
+      --accent-2: #99F6E4;     /* pastel mint */
+      --accent-rose: #F8BBD0;  /* pastel blush */
+      --accent-amber: #FDE68A; /* pastel butter */
+      --accent-soft: rgba(180, 198, 255, 0.14);
+      --mint-soft: rgba(153, 246, 228, 0.12);
+      --rose-soft: rgba(248, 187, 208, 0.13);
+      --amber-soft: rgba(253, 230, 138, 0.13);
+      --btn-grad: linear-gradient(135deg, #B4C6FF 0%, #D8B4FE 52%, #99F6E4 100%);
+      --btn-text: #060911;
+      --shadow-card: 0 14px 36px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --shadow-glow: 0 0 0 1px rgba(180, 198, 255, 0.35), 0 18px 46px -14px rgba(110, 135, 255, 0.28);
+      --orb-1: rgba(56, 86, 178, 0.34);
+      --orb-2: rgba(167, 139, 250, 0.18);
+      --orb-3: rgba(45, 212, 191, 0.15);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      min-height: 100%;
+      margin: 0;
+      background: linear-gradient(160deg, var(--bg-canvas) 0%, var(--bg-canvas-2) 100%);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Ambient floating pastel aurora orbs */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      will-change: transform;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 48vw; height: 48vw; max-width: 640px; max-height: 640px;
+      top: -14%; left: -10%;
+      background: var(--orb-1);
+    }
+    .orb-2 {
+      width: 42vw; height: 42vw; max-width: 560px; max-height: 560px;
+      top: 18%; right: -12%;
+      background: var(--orb-2);
+      animation-duration: 22s;
+      animation-delay: -6s;
+    }
+    .orb-3 {
+      width: 44vw; height: 44vw; max-width: 580px; max-height: 580px;
+      bottom: -18%; left: 26%;
+      background: var(--orb-3);
+      animation-duration: 25s;
+      animation-delay: -11s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(32px, -24px, 0) scale(1.06); }
+      100% { transform: translate3d(-24px, 28px, 0) scale(0.96); }
+    }
+
+    /* Glossy Frosted Glass Surfaces */
+    .surface-card {
+      position: relative;
+      background: var(--bg-card);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease,
+                  background-color 0.22s ease,
+                  box-shadow 0.28s ease;
+    }
+    .surface-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(160deg, var(--specular) 0%, transparent 32%);
+      opacity: 0.45;
+    }
+    .surface-card-interactive:hover {
+      transform: translateY(-2px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .surface-sidebar {
+      background: var(--bg-sidebar);
+      backdrop-filter: blur(26px) saturate(150%);
+      -webkit-backdrop-filter: blur(26px) saturate(150%);
+      border-right: 1px solid var(--border);
+    }
+
+    .surface-topbar {
+      background: color-mix(in srgb, var(--bg-canvas) 68%, transparent);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .surface-bottomnav {
+      background: color-mix(in srgb, var(--bg-sidebar) 88%, transparent);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Smart Capture Glossy Hero Bar */
+    .capture-shell {
+      position: relative;
+      border-radius: 1.4rem;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(180,198,255,0.45), rgba(248,187,208,0.32), rgba(153,246,228,0.42));
+      background-size: 200% 200%;
+      animation: sheenBorder 9s ease infinite;
+      transition: box-shadow 0.3s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .capture-shell:focus-within {
+      box-shadow: var(--shadow-glow);
+      transform: translateY(-1px);
+    }
+    .capture-inner {
+      background: color-mix(in srgb, var(--bg-card) 92%, transparent);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border-radius: calc(1.4rem - 1.5px);
+    }
+    @keyframes sheenBorder {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Glossy Gradient Primary Button */
+    .btn-gloss {
+      background: var(--btn-grad);
+      color: var(--btn-text);
+      font-weight: 600;
+      box-shadow: 0 6px 20px -6px rgba(140, 160, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-gloss:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 10px 24px -6px rgba(140, 160, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    .btn-gloss:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Nav items */
+    .nav-item {
+      color: var(--text-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .nav-item:hover {
+      background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+      color: var(--text-primary);
+      transform: translateX(2px);
+    }
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 26%, transparent);
+    }
+
+    .bottom-nav-item {
+      color: var(--text-muted);
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+    .bottom-nav-item.active {
+      color: var(--accent);
+      font-weight: 600;
+      transform: translateY(-1px);
+    }
+
+    .input-surface {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .input-surface::placeholder { color: var(--text-muted); }
+    .input-surface:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .chip-subtle {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+    }
+    .chip-subtle:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    /* Voice listening pulse */
+    .mic-live {
+      background: var(--rose-soft) !important;
+      color: var(--accent-rose) !important;
+      border-color: color-mix(in srgb, var(--accent-rose) 55%, transparent) !important;
+      animation: micPulse 1.3s ease-in-out infinite;
+    }
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(248, 187, 208, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(248, 187, 208, 0); }
+    }
+
+    /* Soundwave bars */
+    .wave-bar {
+      width: 3px;
+      border-radius: 999px;
+      background: var(--accent-rose);
+      animation: wave 0.9s ease-in-out infinite alternate;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.18s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.36s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.12s; }
+    @keyframes wave {
+      from { height: 5px; opacity: 0.55; }
+      to { height: 16px; opacity: 1; }
+    }
+
+    /* Fluid view entrance */
+    .fade-in {
+      animation: fluidIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes fluidIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Subtle scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--text-muted) 32%, transparent);
+      border-radius: 999px;
+    }
+
+    audio {
+      height: 32px;
+      width: 100%;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- Ambient Pastel Aurora Layer -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+
+  <div class="relative z-10 flex min-h-screen w-full">
+
+    <!-- Desktop Sidebar -->
+    <aside class="surface-sidebar hidden md:flex md:w-64 lg:w-72 shrink-0 flex-col justify-between p-4 sticky top-0 h-screen">
+      <div>
+        <!-- Brand -->
+        <div class="flex items-center justify-between px-2 mb-6">
+          <button type="button" id="brandHomeBtn" class="flex items-center gap-2.5 text-left group">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center btn-gloss">
+              <i data-lucide="notebook-pen" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-sm font-bold tracking-tight" style="color: var(--text-primary);">LifeHub</div>
+              <div class="text-[11px]" style="color: var(--text-muted);">Personal Notes &amp; OS</div>
+            </div>
+          </button>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full" style="background: var(--mint-soft); color: var(--accent-2); border: 1px solid color-mix(in srgb, var(--accent-2) 28%, transparent);">v1.0</span>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="space-y-1" aria-label="Main navigation" id="desktopNav"></nav>
+
+        <!-- Sync & Backup Card (Function 8) -->
+        <button type="button" id="openSyncModalSidebar" class="w-full text-left mt-6 p-3.5 rounded-2xl surface-card surface-card-interactive text-xs">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-semibold flex items-center gap-1.5" style="color: var(--text-primary);">
+              <i data-lucide="cloud" class="w-3.5 h-3.5" style="color: var(--accent);"></i>
+              Sync &amp; Backup
+            </span>
+            <span id="sidebarSyncBadge" class="inline-flex items-center gap-1.5 text-[11px] font-medium" style="color: var(--accent-2);">
+              <span id="sidebarSyncDot" class="w-1.5 h-1.5 rounded-full animate-pulse" style="background: var(--accent-2);"></span>
+              <span id="sidebarSyncText">Local</span>
+            </span>
+          </div>
+          <p class="leading-relaxed" style="color: var(--text-secondary);">
+            Export/import JSON &amp; CSV backup, or copy your free Google/Firebase sync setup.
+          </p>
+        </button>
+      </div>
+
+      <!-- Bottom Sidebar Actions -->
+      <div class="pt-4 border-t flex items-center justify-between gap-2" style="border-color: var(--border);">
+        <button type="button" id="sidebarThemeToggle" class="nav-item flex-1 flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium">
+          <i data-lucide="sun" class="w-4 h-4 theme-icon"></i>
+          <span class="theme-label">Light pastel</span>
+        </button>
+        <button type="button" id="openQuickAddSidebar" class="btn-gloss inline-flex items-center justify-center w-9 h-9 rounded-xl" title="Quick Add">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Sticky Top Bar -->
+      <header class="surface-topbar sticky top-0 z-30 px-4 md:px-7 py-3">
+        <div class="max-w-5xl mx-auto flex items-center gap-3">
+          <!-- Mobile brand mark -->
+          <div class="md:hidden w-8 h-8 rounded-lg flex items-center justify-center shrink-0 btn-gloss">
+            <i data-lucide="notebook-pen" class="w-4 h-4"></i>
+          </div>
+
+          <!-- Global Instant Search -->
+          <div class="relative flex-1 max-w-xl">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);"></i>
+            <input
+              type="text"
+              id="globalSearchInput"
+              placeholder="Search notes, links, tasks, poems, journal, ₹…"
+              class="input-surface w-full pl-9 pr-14 py-2 rounded-xl text-sm"
+              autocomplete="off"
+              aria-label="Global search"
+            />
+            <span class="hidden sm:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-medium px-1.5 py-0.5 rounded chip-subtle pointer-events-none">⌘K</span>
+            <button type="button" id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md" style="color: var(--text-muted);" title="Clear search">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+
+            <!-- Instant Search Results Dropdown -->
+            <div id="searchDropdown" class="hidden absolute left-0 right-0 mt-2 rounded-2xl surface-card overflow-hidden z-50 max-h-96 overflow-y-auto">
+              <div id="searchResultsList" class="p-2"></div>
+            </div>
+          </div>
+
+          <!-- Right Actions -->
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="openSyncModalHeader" class="md:hidden p-2 rounded-xl chip-subtle" title="Sync & Backup" aria-label="Sync and backup">
+              <i data-lucide="cloud" class="w-4 h-4" style="color: var(--accent);"></i>
+            </button>
+            <button type="button" id="headerThemeToggle" class="md:hidden p-2 rounded-xl chip-subtle" title="Toggle theme" aria-label="Toggle theme">
+              <i data-lucide="sun" class="w-4 h-4 theme-icon"></i>
+            </button>
+            <button type="button" id="openQuickAddHeader" class="btn-gloss inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Quick Add</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main View Area -->
+      <main class="flex-1 px-4 md:px-7 py-6 pb-28 md:pb-12">
+        <div class="max-w-5xl mx-auto" id="viewContainer"></div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="surface-bottomnav md:hidden fixed bottom-0 left-0 right-0 z-40 px-1 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]" aria-label="Mobile navigation">
+      <div class="grid grid-cols-6 gap-0.5 max-w-lg mx-auto" id="mobileNav"></div>
+    </nav>
+  </div>
+
+  <!-- Quick Add Modal -->
+  <div id="quickAddModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style="background: rgba(3, 6, 14, 0.62); backdrop-filter: blur(8px);">
+    <div class="surface-card w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl p-5 fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-base font-semibold" style="color: var(--text-primary);">Manual Quick Add</h2>
+          <p class="text-xs" style="color: var(--text-muted);">Choose a specific tab, or use Smart Capture on Today to auto-route.</p>
+        </div>
+        <button type="button" id="closeQuickAddBtn" class="p-1.5 rounded-lg nav-item" aria-label="Close modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5 mb-4" id="modalTypeButtons"></div>
+
+      <form id="quickAddForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);" id="modalTitleLabel">Title / Note</label>
+          <input type="text" id="modalTitleInput" required class="input-surface w-full px-3 py-2.5 rounded-xl text-sm" placeholder="Write something…" />
+        </div>
+
+        <div id="modalExtraFields" class="space-y-3"></div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="cancelQuickAddBtn" class="px-4 py-2 rounded-xl text-sm font-medium chip-subtle">Cancel</button>
+          <button type="submit" class="btn-gloss px-4 py-2 rounded-xl text-sm">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Function 8: Sync, Backup & Google Setup Modal -->
+  <div id="syncModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style="background: rgba(3, 6, 14, 0.72); backdrop-filter: blur(10px);">
+    <div class="surface-card w-full sm:max-w-2xl rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 fade-in max-h-[90vh] overflow-y-auto space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold flex items-center gap-2" style="color: var(--text-primary);">
+            <i data-lucide="cloud" class="w-5 h-5" style="color: var(--accent);"></i>
+            Sync, Backup &amp; Google Setup
+          </h2>
+          <p class="text-xs mt-0.5" style="color: var(--text-secondary);">All 8 functions built. Export backups anytime, or connect your own free Google account below.</p>
+        </div>
+        <button type="button" id="closeSyncModalBtn" class="p-1.5 rounded-lg nav-item" aria-label="Close sync modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Real Firebase Google Sign-In & Live Firestore Sync -->
+      <section class="rounded-2xl p-4 border space-y-3" style="background: linear-gradient(145deg, var(--accent-soft), var(--mint-soft)); border-color: var(--border-strong);">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h3 class="text-sm font-semibold flex items-center gap-1.5" style="color: var(--text-primary);">
+              <i data-lucide="shield-check" class="w-4 h-4" style="color: var(--accent-2);"></i>
+              Google Cloud Sync
+            </h3>
+            <p class="text-xs mt-0.5 truncate" id="cloudUserStatus" style="color: var(--text-secondary);">Project: althaf-lifehub • Not signed in yet</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="googleSignInBtn" class="btn-gloss inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs">
+              <i data-lucide="log-in" class="w-3.5 h-3.5"></i> Sign in with Google
+            </button>
+            <button type="button" id="googleSignOutBtn" class="hidden px-3 py-2 rounded-xl text-xs font-medium chip-subtle">
+              Sign out
+            </button>
+          </div>
+        </div>
+        <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);">
+          Connected to your Firebase project (<code>althaf-lifehub</code>). Once hosted on <code>https://althaf-lifehub.web.app</code>, every edit syncs in real time across your phone and laptop.
+        </p>
+      </section>
+
+      <!-- 8.5 Working Local Backup & Restore -->
+      <section class="rounded-2xl p-4 border space-y-3" style="background: var(--bg-subtle); border-color: var(--border);">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-2);">Instant Backup &amp; Restore</h3>
+          <span class="text-[11px] tabular-nums" style="color: var(--text-muted);" id="backupStatsText"></span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" id="exportJsonBtn" class="btn-gloss flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export JSON
+          </button>
+          <label class="cursor-pointer flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-medium chip-subtle">
+            <i data-lucide="upload" class="w-3.5 h-3.5" style="color: var(--accent);"></i> Import JSON
+            <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" />
+          </label>
+          <button type="button" id="exportFinanceCsvBtn" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-medium chip-subtle">
+            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5" style="color: var(--accent-amber);"></i> Finance CSV
+          </button>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t text-xs" style="border-color: var(--border);">
+          <span style="color: var(--text-muted);">Need a fresh slate?</span>
+          <button type="button" id="resetDemoBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium chip-subtle" style="color: var(--accent-rose);">Reset demo data</button>
+        </div>
+      </section>
+
+      <!-- 8.1–8.4 Free Google Cloud Connection Blueprint -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">Free Google Account Sync Snippet</h3>
+          <button type="button" id="copyFirebaseSnippetBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium chip-subtle">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy config
+          </button>
+        </div>
+        <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+          When you host LifeHub on Firebase Hosting / Netlify / Vercel (free tier), drop in this snippet to enable <strong>Google Login</strong>, real-time <strong>Firestore</strong> sync across phone &amp; laptop, <strong>Google Drive</strong> <code>/MyLifeHub</code> media uploads, and <strong>Google Contacts</strong> lookup.
+        </p>
+        <pre id="firebaseSnippetPre" class="rounded-xl p-3 text-[11px] leading-relaxed overflow-x-auto border" style="background: rgba(6,9,17,0.78); border-color: var(--border); color: var(--accent);"></pre>
+      </section>
+    </div>
+  </div>
+
+  <!-- Receipt Lightbox Modal (7.3) -->
+  <div id="receiptLightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(3, 6, 14, 0.82); backdrop-filter: blur(10px);">
+    <div class="relative max-w-2xl w-full surface-card rounded-2xl p-3 fade-in">
+      <button type="button" id="closeReceiptLightboxBtn" class="absolute top-4 right-4 p-2 rounded-xl chip-subtle z-10" title="Close">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <img id="receiptLightboxImg" src="" alt="Receipt full view" class="w-full max-h-[80vh] object-contain rounded-xl" />
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 px-4 py-2.5 rounded-xl text-sm font-medium shadow-2xl flex items-center gap-2 fade-in surface-card" style="border-color: var(--border-strong);">
+    <i data-lucide="sparkles" class="w-4 h-4" style="color: var(--accent-2);"></i>
+    <span id="toastText" style="color: var(--text-primary);">Saved</span>
+  </div>
+
+  <script>
+    (function () {
+      const OLD_STORAGE_KEY = 'lifehub_fn1_state_v1';
+      const STORAGE_KEY = 'lifehub_fn2_state_v2';
+
+      // Runtime-only audio clips keyed by item id (blobs can't persist in localStorage)
+      const sessionAudioUrls = {};
+
+      function getTodayISO() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      }
+
+      function addDaysISO(offset) {
+        const d = new Date();
+        d.setDate(d.getDate() + offset);
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      }
+
+      function getNextWeekdayISO(targetDayIdx) {
+        const d = new Date();
+        const current = d.getDay();
+        let diff = (targetDayIdx - current + 7) % 7;
+        if (diff === 0) diff = 7;
+        d.setDate(d.getDate() + diff);
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      }
+
+      function formatFriendlyDate(iso) {
+        if (!iso) return 'No date';
+        const today = getTodayISO();
+        if (iso === today) return 'Today';
+        if (iso === addDaysISO(1)) return 'Tomorrow';
+        if (iso === addDaysISO(-1)) return 'Yesterday';
+        const [y, m, day] = iso.split('-').map(Number);
+        const d = new Date(y, m - 1, day);
+        return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+      }
+
+      function formatCurrency(n) {
+        return '₹' + Number(n || 0).toLocaleString('en-IN');
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function createDefaultState() {
+        const today = getTodayISO();
+        const yesterday = addDaysISO(-1);
+        const tomorrow = addDaysISO(1);
+        const monthPrefix = today.slice(0, 7);
+
+        return {
+          theme: 'dark', // User prefers blacks/navy + light pastel dark theme
+          activeTab: 'today',
+          inboxFilter: 'all',
+          inboxTagFilter: 'all',
+          inboxDateFilter: 'all',
+          scratchpadDate: getTodayISO(),
+          dailyScratchpads: {
+            [getTodayISO()]: '• Follow up with Arun on deck feedback\n• Check train tickets for next weekend\n• Idea: add dark-navy theme presets later'
+          },
+          taskFilter: 'all',
+          calendarViewMode: 'month',
+          selectedCalendarDate: getTodayISO(),
+          calendarCursor: getTodayISO().slice(0, 7),
+          poetryFilter: 'all',
+          poetryTagFilter: 'all',
+          selectedPoemId: null,
+          journalMonthFilter: 'all',
+          selectedJournalId: null,
+          financeCategoryFilter: 'all',
+          crossLinks: {},
+          memoryCursor: 0,
+          inbox: [
+            {
+              id: 'inb-1',
+              type: 'link',
+              title: 'How to organize second-brain notes simply',
+              content: 'https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps',
+              tags: ['#read-later', '#pwa'],
+              pinned: true,
+              date: today
+            },
+            {
+              id: 'inb-2',
+              type: 'note',
+              title: 'Book recommendation from Ravi',
+              content: 'Atomic Habits + The Almanac of Naval Ravikant — pick up this weekend.',
+              tags: ['#books'],
+              pinned: false,
+              date: today
+            },
+            {
+              id: 'inb-3',
+              type: 'contact',
+              title: 'Dr. Kavya Nair — Clinic',
+              content: '+91 98450 00123 • Indiranagar • Morning slots 10am–1pm',
+              tags: ['#health'],
+              pinned: false,
+              date: yesterday
+            }
+          ],
+          tasks: [
+            {
+              id: 'tsk-1',
+              title: 'Send updated project deck to Arun',
+              dueDate: today,
+              priority: 'high',
+              done: false,
+              contact: 'Arun Kumar • +91 98450 22110',
+              tags: ['#work']
+            },
+            {
+              id: 'tsk-2',
+              title: 'Renew broadband plan before midnight',
+              dueDate: today,
+              priority: 'medium',
+              done: false,
+              tags: ['#bills']
+            },
+            {
+              id: 'tsk-3',
+              title: 'Buy filter coffee beans on the way home',
+              dueDate: tomorrow,
+              priority: 'low',
+              done: false,
+              tags: ['#errands']
+            },
+            {
+              id: 'tsk-4',
+              title: 'Draft LifeHub Function 1 shell',
+              dueDate: today,
+              priority: 'high',
+              done: true,
+              tags: ['#lifehub']
+            }
+          ],
+          poems: [
+            {
+              id: 'poe-1',
+              title: 'Rain on MG Road',
+              body: 'Streetlights fold into silver glass,\nthe first bus sighs through mist and brass.\nWe hurry home with half-dry sleeves,\ncarrying quiet like autumn leaves.',
+              tags: ['#monsoon', '#city'],
+              status: 'finished',
+              date: yesterday
+            },
+            {
+              id: 'poe-2',
+              title: 'Unfinished Midnight Draft',
+              body: 'Some thoughts refuse the daylight clock,\nthey wait till all the doors are locked…',
+              tags: ['#night', '#draft'],
+              status: 'draft',
+              date: today
+            },
+            {
+              id: 'poe-otd-1',
+              title: 'First Winter Morning',
+              body: 'Fog settled low on the balcony rail,\ntwo warm cups steaming, quiet and pale.\nA year can fold in a single line\nwhen old notebooks remember the time.',
+              tags: ['#winter', '#memory'],
+              status: 'finished',
+              date: (() => {
+                const d = new Date();
+                d.setFullYear(d.getFullYear() - 1);
+                const pad = (n) => String(n).padStart(2, '0');
+                return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+              })()
+            }
+          ],
+          journal: [
+            {
+              id: 'jrn-1',
+              title: 'Finally organizing my notes properly',
+              body: 'Tired of losing links and quick thoughts inside my WhatsApp self-chat. Mapped out LifeHub function by function today—feels calm to have one dedicated place for work tasks, poems, and daily expenses.',
+              mood: 'Focused',
+              date: today
+            },
+            {
+              id: 'jrn-2',
+              title: 'Evening walk & coffee',
+              body: 'Took a 30-minute break without looking at my phone. Noticed how much clearer the week feels when everything isn’t competing inside one feed.',
+              mood: 'Calm',
+              date: yesterday
+            }
+          ],
+          finance: [
+            {
+              id: 'fin-1',
+              title: 'Filter coffee & breakfast',
+              amount: 185,
+              kind: 'expense',
+              category: 'Food',
+              date: today,
+              note: 'UPI'
+            },
+            {
+              id: 'fin-2',
+              title: 'Metro smart card recharge',
+              amount: 300,
+              kind: 'expense',
+              category: 'Travel',
+              date: today,
+              note: 'UPI'
+            },
+            {
+              id: 'fin-3',
+              title: 'Internet bill',
+              amount: 942,
+              kind: 'expense',
+              category: 'Bills',
+              date: `${monthPrefix}-15`,
+              note: 'Auto-debit'
+            },
+            {
+              id: 'fin-4',
+              title: 'Freelance UI consultation',
+              amount: 6500,
+              kind: 'income',
+              category: 'Income',
+              date: `${monthPrefix}-10`,
+              note: 'Bank transfer'
+            }
+          ]
+        };
+      }
+
+      function loadState() {
+        try {
+          const rawV2 = localStorage.getItem(STORAGE_KEY);
+          if (rawV2) {
+            const parsed = JSON.parse(rawV2);
+            if (parsed && typeof parsed === 'object') {
+              return { ...createDefaultState(), ...parsed };
+            }
+          }
+          // Migrate Function 1 data if present, switching default theme to dark pastel navy
+          const rawV1 = localStorage.getItem(OLD_STORAGE_KEY);
+          if (rawV1) {
+            const parsedV1 = JSON.parse(rawV1);
+            if (parsedV1 && typeof parsedV1 === 'object') {
+              return { ...createDefaultState(), ...parsedV1, theme: 'dark' };
+            }
+          }
+        } catch (e) {
+          // Ignore storage read errors
+        }
+        return createDefaultState();
+      }
+
+      let _saveTimer = null;
+      function saveState(immediate = false) {
+        const commit = () => {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (e) {
+            // Ignore storage write errors
+          }
+          if (window.LifeHubCloud && window.LifeHubCloud.isSignedIn()) {
+            window.LifeHubCloud.pushState(state);
+          }
+        };
+        if (immediate) {
+          clearTimeout(_saveTimer);
+          commit();
+        } else {
+          clearTimeout(_saveTimer);
+          _saveTimer = setTimeout(commit, 120);
+        }
+      }
+
+      let state = loadState();
+      let modalType = 'inbox';
+      let toastTimer = null;
+
+      /* ---------------- SMART CAPTURE (FUNCTION 2) ---------------- */
+      let captureDraftText = '';
+      let isListeningVoice = false;
+      let isRecordingClip = false;
+      let pendingAudioUrl = null;
+      let pendingAudioDuration = 0;
+      let recordStartTime = 0;
+      let recordTimerInterval = null;
+      let speechRec = null;
+      let mediaRecorder = null;
+      let audioChunks = [];
+
+      const WEEKDAYS = {
+        sunday: 0, sun: 0,
+        monday: 1, mon: 1,
+        tuesday: 2, tue: 2, tues: 2,
+        wednesday: 3, wed: 3,
+        thursday: 4, thu: 4, thur: 4, thurs: 4,
+        friday: 5, fri: 5,
+        saturday: 6, sat: 6
+      };
+
+      function extractTags(text) {
+        const matches = text.match(/#[a-zA-Z0-9_-]+/g) || [];
+        return [...new Set(matches.map(t => t.toLowerCase()))];
+      }
+
+      function guessFinanceCategory(text, kind) {
+        if (kind === 'income') return 'Income';
+        const l = text.toLowerCase();
+        if (/(coffee|tea|lunch|dinner|breakfast|food|snack|biryani|pizza|swiggy|zomato|chai|cafe|hotel|meal)/.test(l)) return 'Food';
+        if (/(auto|cab|uber|ola|rapido|metro|bus|train|flight|petrol|diesel|fuel|travel|ride|ticket)/.test(l)) return 'Travel';
+        if (/(bill|rent|wifi|broadband|electric|power|water|recharge|mobile|jio|airtel|subscription|netflix|emi)/.test(l)) return 'Bills';
+        if (/(amazon|flipkart|myntra|shop|shirt|shoe|bag|book|gift|mart|grocery|groceries|blinkit|zepto)/.test(l)) return 'Shopping';
+        if (/(doctor|clinic|med|medicine|pharmacy|hospital|health|gym)/.test(l)) return 'Health';
+        return 'Other';
+      }
+
+      function parseSmartCapture(raw) {
+        const text = (raw || '').trim();
+        if (!text) return null;
+
+        const tags = extractTags(text);
+        const lower = text.toLowerCase();
+
+        // 1. Explicit #poem route
+        if (tags.includes('#poem') || tags.includes('#poetry')) {
+          const clean = text.replace(/#(poem|poetry)\b/gi, '').trim();
+          const lines = clean.split('\n').map(l => l.trim()).filter(Boolean);
+          const title = (lines[0] || 'Untitled Draft').slice(0, 48);
+          return {
+            route: 'poetry',
+            badge: 'Poetry Draft',
+            icon: 'feather',
+            accent: 'var(--accent-rose)',
+            soft: 'var(--rose-soft)',
+            title,
+            body: clean || text,
+            tags: tags.filter(t => t !== '#poem' && t !== '#poetry'),
+            status: 'draft'
+          };
+        }
+
+        // 2. Explicit #journal route
+        if (tags.includes('#journal') || tags.includes('#diary')) {
+          const clean = text.replace(/#(journal|diary)\b/gi, '').trim();
+          const mood = /(happy|great|awesome|excited|good)/.test(lower) ? 'Grateful'
+            : /(calm|peace|quiet|chill)/.test(lower) ? 'Calm'
+            : /(tired|exhausted|sleepy|drained)/.test(lower) ? 'Tired'
+            : /(focus|productive|work|locked)/.test(lower) ? 'Focused'
+            : 'Reflective';
+          return {
+            route: 'journal',
+            badge: `Journal • ${mood}`,
+            icon: 'book-open',
+            accent: 'var(--accent)',
+            soft: 'var(--accent-soft)',
+            title: clean.split(/[.!?\n]/)[0].slice(0, 52) || 'Daily reflection',
+            body: clean || text,
+            mood
+          };
+        }
+
+        // 3. URL → Quick Inbox (Link)
+        const urlMatch = text.match(/(https?:\/\/[^\s]+|www\.[^\s]+)/i);
+        if (urlMatch) {
+          const rawUrl = urlMatch[0];
+          const normalizedUrl = rawUrl.startsWith('http') ? rawUrl : 'https://' + rawUrl;
+          let domain = rawUrl;
+          try { domain = new URL(normalizedUrl).hostname.replace(/^www\./, ''); } catch (e) {}
+          const label = text.replace(rawUrl, '').replace(/#[a-zA-Z0-9_-]+/g, '').trim() || `Saved link — ${domain}`;
+          return {
+            route: 'inbox',
+            inboxType: 'link',
+            badge: `Quick Inbox • ${domain}`,
+            icon: 'link-2',
+            accent: 'var(--accent-2)',
+            soft: 'var(--mint-soft)',
+            title: label.slice(0, 64),
+            content: normalizedUrl,
+            tags: tags.length ? tags : ['#read-later']
+          };
+        }
+
+        // 4. Amount → Finance Tracker
+        const amtMatch = text.match(/([+-]?)\s*(?:₹|rs\.?|inr)\s*([\d,]+(?:\.\d{1,2})?)/i)
+          || text.match(/(?:^|\s)([+-])\s*([\d,]+(?:\.\d{1,2})?)(?=\s|$)/);
+        if (amtMatch) {
+          const sign = amtMatch[1];
+          const amount = parseFloat(amtMatch[2].replace(/,/g, ''));
+          if (amount > 0) {
+            const isIncome = sign === '+' || /(received|salary|credited|income|refund|earned|bonus|paid me)/.test(lower);
+            const kind = isIncome ? 'income' : 'expense';
+            const category = guessFinanceCategory(text, kind);
+            const desc = text
+              .replace(amtMatch[0], '')
+              .replace(/#[a-zA-Z0-9_-]+/g, '')
+              .replace(/\s{2,}/g, ' ')
+              .trim() || category;
+            return {
+              route: 'finance',
+              badge: `Finance • ${isIncome ? '+' : '-'}${formatCurrency(amount)} (${category})`,
+              icon: 'wallet',
+              accent: isIncome ? 'var(--accent-2)' : 'var(--accent-amber)',
+              soft: isIncome ? 'var(--mint-soft)' : 'var(--amber-soft)',
+              title: desc.charAt(0).toUpperCase() + desc.slice(1),
+              amount,
+              kind,
+              category
+            };
+          }
+        }
+
+        // 5. Task / Date detection → Tasks & Calendar
+        let dueDate = null;
+        if (/\btomorrow\b|\btmrw\b/.test(lower)) dueDate = addDaysISO(1);
+        else if (/\btoday\b|\btonight\b/.test(lower)) dueDate = getTodayISO();
+        else if (/\bnext week\b/.test(lower)) dueDate = addDaysISO(7);
+        else {
+          const inDays = lower.match(/\bin\s+(\d+)\s+days?\b/);
+          if (inDays) {
+            dueDate = addDaysISO(parseInt(inDays[1], 10));
+          } else {
+            for (const [name, idx] of Object.entries(WEEKDAYS)) {
+              const rx = new RegExp(`\\b${name}\\b`, 'i');
+              if (rx.test(lower)) {
+                dueDate = getNextWeekdayISO(idx);
+                break;
+              }
+            }
+          }
+        }
+
+        const hasActionVerb = /^(call|send|buy|submit|meet|pay|book|remind|fix|reply|check|email|finish|write|pick|renew|schedule)\b/i.test(text);
+        if (dueDate || hasActionVerb) {
+          const finalDue = dueDate || getTodayISO();
+          const priority = /(urgent|asap|important|deadline|high)/.test(lower) ? 'high' : dueDate ? 'medium' : 'low';
+          return {
+            route: 'tasks',
+            badge: `Task • Due ${formatFriendlyDate(finalDue)}`,
+            icon: 'calendar-check-2',
+            accent: 'var(--accent)',
+            soft: 'var(--accent-soft)',
+            title: text.replace(/#[a-zA-Z0-9_-]+/g, '').trim(),
+            dueDate: finalDue,
+            priority,
+            tags
+          };
+        }
+
+        // 6. Default fallback → Quick Inbox (Note)
+        return {
+          route: 'inbox',
+          inboxType: 'note',
+          badge: 'Quick Inbox • Note',
+          icon: 'inbox',
+          accent: 'var(--accent)',
+          soft: 'var(--accent-soft)',
+          title: text.split(/[.!?\n]/)[0].slice(0, 56),
+          content: text,
+          tags
+        };
+      }
+
+      function commitSmartCapture() {
+        const parsed = parseSmartCapture(captureDraftText);
+        if (!parsed) {
+          showToast('Type, paste, or speak something first');
+          return;
+        }
+        const today = getTodayISO();
+        const id = `${parsed.route}-${Date.now()}`;
+        const hasAudio = !!pendingAudioUrl;
+
+        if (hasAudio) {
+          sessionAudioUrls[id] = { url: pendingAudioUrl, duration: pendingAudioDuration };
+        }
+
+        if (parsed.route === 'poetry') {
+          state.poems.unshift({
+            id,
+            title: parsed.title,
+            body: parsed.body,
+            tags: parsed.tags,
+            status: parsed.status,
+            date: today,
+            hasAudio
+          });
+        } else if (parsed.route === 'journal') {
+          state.journal.unshift({
+            id,
+            title: parsed.title,
+            body: parsed.body,
+            mood: parsed.mood,
+            date: today,
+            hasAudio
+          });
+        } else if (parsed.route === 'tasks') {
+          state.tasks.unshift({
+            id,
+            title: parsed.title,
+            dueDate: parsed.dueDate,
+            priority: parsed.priority,
+            done: false,
+            tags: parsed.tags,
+            hasAudio
+          });
+        } else if (parsed.route === 'finance') {
+          state.finance.unshift({
+            id,
+            title: parsed.title,
+            amount: parsed.amount,
+            kind: parsed.kind,
+            category: parsed.category,
+            date: today,
+            note: 'Smart Capture'
+          });
+        } else {
+          state.inbox.unshift({
+            id,
+            type: parsed.inboxType || 'note',
+            title: parsed.title,
+            content: parsed.content,
+            tags: parsed.tags,
+            pinned: false,
+            date: today,
+            hasAudio
+          });
+        }
+
+        captureDraftText = '';
+        pendingAudioUrl = null;
+        pendingAudioDuration = 0;
+        saveState();
+        window.LifeHubApplyRemoteState = function (remoteData) {
+        if (!remoteData || typeof remoteData !== 'object') return;
+        const { updatedAt, ...clean } = remoteData;
+        state = { ...createDefaultState(), ...clean };
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        renderAll();
+      };
+
+      const gInBtn = document.getElementById('googleSignInBtn');
+      const gOutBtn = document.getElementById('googleSignOutBtn');
+      if (gInBtn) {
+        gInBtn.addEventListener('click', () => {
+          if (window.LifeHubCloud) window.LifeHubCloud.signIn();
+          else showToast('Cloud SDK still loading, try again in a second');
+        });
+      }
+      if (gOutBtn) {
+        gOutBtn.addEventListener('click', () => {
+          if (window.LifeHubCloud) window.LifeHubCloud.signOut();
+        });
+      }
+
+      window.LifeHubToast = showToast;
+      window.LifeHubGetState = () => state;
+
+      renderAll();
+        showToast(`Routed to ${parsed.badge}`);
+      }
+
+      function toggleVoiceTranscript() {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          showToast('Live Speech-to-Text needs Chrome/Edge/Safari');
+          return;
+        }
+        if (isListeningVoice && speechRec) {
+          speechRec.stop();
+          return;
+        }
+        try {
+          speechRec = new SR();
+          speechRec.lang = 'en-IN';
+          speechRec.interimResults = true;
+          speechRec.continuous = false;
+
+          const baseText = captureDraftText ? captureDraftText.trim() + ' ' : '';
+
+          speechRec.onstart = () => {
+            isListeningVoice = true;
+            updateCaptureUIState();
+          };
+          speechRec.onresult = (event) => {
+            let transcript = '';
+            for (let i = 0; i < event.results.length; i++) {
+              transcript += event.results[i][0].transcript;
+            }
+            captureDraftText = baseText + transcript;
+            const input = document.getElementById('smartCaptureInput');
+            if (input) {
+              input.value = captureDraftText;
+              autoGrowTextarea(input);
+            }
+            updateRoutePreview();
+          };
+          speechRec.onerror = () => {
+            showToast('Microphone access blocked or unavailable');
+          };
+          speechRec.onend = () => {
+            isListeningVoice = false;
+            updateCaptureUIState();
+          };
+          speechRec.start();
+        } catch (err) {
+          isListeningVoice = false;
+          updateCaptureUIState();
+          showToast('Could not start voice capture');
+        }
+      }
+
+      async function toggleAudioClipRecording() {
+        if (isRecordingClip && mediaRecorder) {
+          mediaRecorder.stop();
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+          showToast('Audio clip recording unavailable in this browser');
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          recordStartTime = Date.now();
+          isRecordingClip = true;
+          updateCaptureUIState();
+
+          recordTimerInterval = setInterval(() => {
+            const secs = Math.floor((Date.now() - recordStartTime) / 1000);
+            const tEl = document.getElementById('clipTimerText');
+            if (tEl) tEl.textContent = `${secs}s`;
+          }, 250);
+
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) audioChunks.push(e.data);
+          };
+          mediaRecorder.onstop = () => {
+            clearInterval(recordTimerInterval);
+            isRecordingClip = false;
+            stream.getTracks().forEach(t => t.stop());
+            const blob = new Blob(audioChunks, { type: 'audio/webm' });
+            pendingAudioUrl = URL.createObjectURL(blob);
+            pendingAudioDuration = Math.max(1, Math.round((Date.now() - recordStartTime) / 1000));
+            if (!captureDraftText.trim()) {
+              captureDraftText = `Voice note (${pendingAudioDuration}s clip)`;
+            }
+            renderAll();
+            showToast(`Audio clip attached (${pendingAudioDuration}s)`);
+          };
+          mediaRecorder.start();
+        } catch (err) {
+          isRecordingClip = false;
+          clearInterval(recordTimerInterval);
+          updateCaptureUIState();
+          showToast('Allow mic access to attach an audio clip');
+        }
+      }
+
+      function autoGrowTextarea(el) {
+        if (!el) return;
+        el.style.height = 'auto';
+        el.style.height = Math.min(el.scrollHeight, 130) + 'px';
+      }
+
+      function updateCaptureUIState() {
+        const micBtn = document.getElementById('voiceMicBtn');
+        const clipBtn = document.getElementById('audioClipBtn');
+        const liveBanner = document.getElementById('voiceLiveBanner');
+        const clipLabel = document.getElementById('audioClipLabel');
+
+        if (micBtn) micBtn.classList.toggle('mic-live', isListeningVoice);
+        if (clipBtn) clipBtn.classList.toggle('mic-live', isRecordingClip);
+        if (clipLabel) clipLabel.textContent = isRecordingClip ? 'Stop clip' : 'Clip';
+        if (liveBanner) {
+          liveBanner.classList.toggle('hidden', !isListeningVoice && !isRecordingClip);
+          const msg = document.getElementById('voiceBannerText');
+          if (msg) {
+            msg.textContent = isListeningVoice
+              ? 'Listening… speak naturally to transcribe'
+              : 'Recording audio clip… tap Stop clip when done';
+          }
+        }
+      }
+
+      function updateRoutePreview() {
+        const previewEl = document.getElementById('routePreviewBadge');
+        if (!previewEl) return;
+        const parsed = parseSmartCapture(captureDraftText);
+        if (!parsed) {
+          previewEl.innerHTML = `<span class="text-[11px]" style="color: var(--text-muted);">Auto-routes links, tasks, ₹ spends, #poem &amp; #journal</span>`;
+          return;
+        }
+        previewEl.innerHTML = `
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full fade-in"
+                style="background: ${parsed.soft}; color: ${parsed.accent}; border: 1px solid color-mix(in srgb, ${parsed.accent} 30%, transparent);">
+            <i data-lucide="${parsed.icon}" class="w-3.5 h-3.5"></i>
+            → ${escapeHtml(parsed.badge)}
+          </span>
+        `;
+        lucide.createIcons();
+      }
+
+      /* ---------------- THEME & NAV ---------------- */
+
+      const NAV_ITEMS = [
+        { id: 'today', label: 'Today', shortLabel: 'Today', icon: 'sun' },
+        { id: 'inbox', label: 'Quick Inbox', shortLabel: 'Inbox', icon: 'inbox' },
+        { id: 'tasks', label: 'Tasks & Calendar', shortLabel: 'Tasks', icon: 'calendar-check-2' },
+        { id: 'poetry', label: 'Poetry', shortLabel: 'Poetry', icon: 'feather' },
+        { id: 'journal', label: 'Personal Journal', shortLabel: 'Journal', icon: 'book-open' },
+        { id: 'finance', label: 'Finance', shortLabel: 'Finance', icon: 'wallet' }
+      ];
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        document.getElementById('toastText').textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function applyTheme() {
+        const isDark = state.theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.getElementById('metaThemeColor').setAttribute('content', isDark ? '#060911' : '#F3F5FC');
+        document.querySelectorAll('.theme-label').forEach(el => {
+          el.textContent = isDark ? 'Light pastel' : 'Navy dark';
+        });
+        document.querySelectorAll('.theme-icon').forEach(el => {
+          el.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+        });
+      }
+
+      function toggleTheme() {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+        lucide.createIcons();
+      }
+
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        saveState();
+        closeSearchDropdown();
+        renderAll();
+      }
+
+      function getGreeting() {
+        const h = new Date().getHours();
+        if (h < 12) return 'Good morning';
+        if (h < 17) return 'Good afternoon';
+        return 'Good evening';
+      }
+
+      function getFinanceTotals() {
+        const today = getTodayISO();
+        const monthPrefix = today.slice(0, 7);
+        let todaySpend = 0;
+        let monthSpend = 0;
+        let monthIncome = 0;
+
+        state.finance.forEach(item => {
+          const amt = Number(item.amount) || 0;
+          if (item.date === today && item.kind === 'expense') todaySpend += amt;
+          if (item.date && item.date.startsWith(monthPrefix)) {
+            if (item.kind === 'expense') monthSpend += amt;
+            else monthIncome += amt;
+          }
+        });
+        return { todaySpend, monthSpend, monthIncome, net: monthIncome - monthSpend };
+      }
+
+      function renderAudioSnippet(itemId) {
+        const clip = sessionAudioUrls[itemId];
+        if (!clip) return '';
+        return `
+          <div class="mt-2 p-2 rounded-xl border flex flex-col gap-1" style="background: var(--bg-subtle); border-color: var(--border);">
+            <div class="flex items-center gap-1.5 text-[10px] font-medium" style="color: var(--accent-rose);">
+              <i data-lucide="mic" class="w-3 h-3"></i>
+              Voice clip (${clip.duration}s)
+            </div>
+            <audio controls src="${clip.url}"></audio>
+          </div>
+        `;
+      }
+
+      function renderNavigation() {
+        const pendingTasksCount = state.tasks.filter(t => !t.done).length;
+        const desktopNav = document.getElementById('desktopNav');
+        desktopNav.innerHTML = NAV_ITEMS.map(item => {
+          const active = state.activeTab === item.id;
+          let badge = '';
+          if (item.id === 'inbox') badge = `<span class="text-[11px] opacity-65">${state.inbox.length}</span>`;
+          if (item.id === 'tasks' && pendingTasksCount > 0) {
+            badge = `<span class="text-[11px] px-1.5 py-0.5 rounded-md font-semibold" style="background: var(--rose-soft); color: var(--accent-rose);">${pendingTasksCount}</span>`;
+          }
+          return `
+            <button type="button" data-tab="${item.id}" class="nav-item ${active ? 'active' : ''} w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
+                <span>${item.label}</span>
+              </span>
+              ${badge}
+            </button>
+          `;
+        }).join('');
+
+        const mobileNav = document.getElementById('mobileNav');
+        mobileNav.innerHTML = NAV_ITEMS.map(item => {
+          const active = state.activeTab === item.id;
+          return `
+            <button type="button" data-tab="${item.id}" class="bottom-nav-item ${active ? 'active' : ''} flex flex-col items-center justify-center py-1.5 px-0.5 rounded-lg">
+              <i data-lucide="${item.icon}" class="w-5 h-5 mb-0.5"></i>
+              <span class="text-[10px] leading-tight truncate max-w-full">${item.shortLabel}</span>
+            </button>
+          `;
+        }).join('');
+
+        document.querySelectorAll('[data-tab]').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+      }
+
+      /* ---------------- VIEWS ---------------- */
+
+      function renderSmartCaptureBox() {
+        const examples = [
+          { label: '₹240 lunch', text: '₹240 lunch' },
+          { label: 'Submit report Friday 4pm', text: 'Submit report Friday 4pm' },
+          { label: '#poem Night sky…', text: '#poem Night sky\nSilver clouds drift past the glass\nquiet neon starts to pass' },
+          { label: 'Save link', text: 'Read later https://web.dev/learn/pwa' },
+          { label: '#journal Great progress', text: '#journal Focused session building Smart Capture today.' }
+        ];
+
+        return `
+          <section class="space-y-2.5">
+            <div class="capture-shell">
+              <div class="capture-inner p-3.5 sm:p-4">
+                <div class="flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5" style="background: var(--accent-soft); color: var(--accent);">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <textarea
+                      id="smartCaptureInput"
+                      rows="1"
+                      placeholder="Drop anything… ₹180 coffee, Call Ravi tomorrow, paste a URL, or #poem"
+                      class="w-full bg-transparent text-sm sm:text-[15px] leading-relaxed resize-none focus:outline-none"
+                      style="color: var(--text-primary);"
+                    >${escapeHtml(captureDraftText)}</textarea>
+
+                    <!-- Live voice / recording banner -->
+                    <div id="voiceLiveBanner" class="hidden mt-2 flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-xs font-medium" style="background: var(--rose-soft); color: var(--accent-rose);">
+                      <div class="flex items-end gap-0.5 h-4">
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                      </div>
+                      <span id="voiceBannerText">Listening…</span>
+                      <span id="clipTimerText" class="ml-auto tabular-nums font-semibold"></span>
+                    </div>
+
+                    <!-- Attached pending audio clip preview -->
+                    ${pendingAudioUrl ? `
+                      <div class="mt-2.5 p-2.5 rounded-xl border flex flex-col sm:flex-row sm:items-center gap-2" style="background: var(--bg-subtle); border-color: var(--border);">
+                        <div class="flex items-center gap-1.5 text-xs font-medium shrink-0" style="color: var(--accent-rose);">
+                          <i data-lucide="audio-lines" class="w-3.5 h-3.5"></i>
+                          Clip attached (${pendingAudioDuration}s)
+                        </div>
+                        <audio controls src="${pendingAudioUrl}" class="flex-1"></audio>
+                        <button type="button" id="removePendingClipBtn" class="p-1 rounded-lg chip-subtle self-end sm:self-auto" title="Remove audio clip">
+                          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+
+                <!-- Action Toolbar -->
+                <div class="mt-3 pt-2.5 border-t flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border);">
+                  <div id="routePreviewBadge" class="min-w-0"></div>
+
+                  <div class="flex items-center gap-1.5 ml-auto">
+                    <button type="button" id="voiceMicBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium chip-subtle" title="Voice-to-Note (Speech-to-Text)">
+                      <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                      <span class="hidden sm:inline">Speak</span>
+                    </button>
+                    <button type="button" id="audioClipBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium chip-subtle" title="Record optional audio clip">
+                      <i data-lucide="disc" class="w-3.5 h-3.5"></i>
+                      <span id="audioClipLabel" class="hidden sm:inline">Clip</span>
+                    </button>
+                    <button type="button" id="smartCaptureSubmitBtn" class="btn-gloss inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs">
+                      <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                      Capture
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- One-tap sample prompts -->
+            <div class="flex flex-wrap items-center gap-1.5 px-1">
+              <span class="text-[11px] mr-0.5" style="color: var(--text-muted);">Try:</span>
+              ${examples.map((ex, i) => `
+                <button type="button" data-sample-idx="${i}" class="text-[11px] px-2.5 py-1 rounded-full chip-subtle">
+                  ${escapeHtml(ex.label)}
+                </button>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      function getOnThisDayMemories() {
+        const today = getTodayISO();
+        const mmdd = today.slice(5); // MM-DD
+        const dd = today.slice(8);   // DD
+        const results = [];
+
+        const pushItem = (tab, tabLabel, item, snippet) => {
+          if (!item || !item.date || item.date === today) return;
+          let badge = 'Past Memory';
+          if (item.date.slice(5) === mmdd) badge = 'On This Day';
+          else if (item.date.slice(8) === dd) badge = 'Months Ago';
+          results.push({
+            tab, tabLabel, badge,
+            title: item.title,
+            snippet: snippet || '',
+            date: item.date,
+            dateLabel: formatFriendlyDate(item.date)
+          });
+        };
+
+        state.poems.forEach(p => pushItem('poetry', 'Poetry', p, p.body));
+        state.journal.forEach(j => pushItem('journal', 'Journal', j, j.body));
+        state.inbox.forEach(i => pushItem('inbox', 'Inbox', i, i.content));
+
+        return results.sort((a, b) => (a.badge === 'On This Day' ? -1 : 1) - (b.badge === 'On This Day' ? -1 : 1));
+      }
+
+      function getAllLinkableItems(excludeId) {
+        const pool = [];
+        state.tasks.forEach(t => { if (t.id !== excludeId) pool.push({ id: t.id, tab: 'tasks', label: 'Task', title: t.title }); });
+        state.poems.forEach(p => { if (p.id !== excludeId) pool.push({ id: p.id, tab: 'poetry', label: 'Poem', title: p.title }); });
+        state.inbox.forEach(i => { if (i.id !== excludeId) pool.push({ id: i.id, tab: 'inbox', label: 'Inbox', title: i.title }); });
+        state.finance.forEach(f => { if (f.id !== excludeId) pool.push({ id: f.id, tab: 'finance', label: 'Finance', title: `${f.title} (${formatCurrency(f.amount)})` }); });
+        return pool;
+      }
+
+      function renderCrossLinksPanel(entry) {
+        const date = entry.date || getTodayISO();
+        const sameDay = getItemsForDate(date);
+        const manualIds = (state.crossLinks && state.crossLinks[entry.id]) || [];
+        const pool = getAllLinkableItems(entry.id);
+        const manualItems = manualIds.map(id => pool.find(x => x.id === id)).filter(Boolean);
+
+        return `
+          <div class="pt-4 mt-4 border-t space-y-3" style="border-color: var(--border);">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--accent);">
+                <i data-lucide="link-2" class="w-3.5 h-3.5"></i>
+                Linked from ${formatFriendlyDate(date)}
+              </span>
+              <div class="flex items-center gap-1.5">
+                <select id="manualLinkPicker" class="input-surface px-2.5 py-1 rounded-lg text-[11px] max-w-[190px]">
+                  <option value="">+ Link another item…</option>
+                  ${pool.filter(x => !manualIds.includes(x.id)).map(x => `<option value="${escapeHtml(x.id)}">[${x.label}] ${escapeHtml(x.title.slice(0, 32))}</option>`).join('')}
+                </select>
+                <button type="button" id="addManualLinkBtn" data-link-owner="${escapeHtml(entry.id)}" class="px-2.5 py-1 rounded-lg text-[11px] font-medium chip-subtle">Add</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${sameDay.poems.filter(p => p.id !== entry.id).map(p => `
+                <button type="button" data-go="poetry" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium" style="background: var(--rose-soft); color: var(--accent-rose);">
+                  <i data-lucide="feather" class="w-3 h-3"></i> ${escapeHtml(p.title)}
+                </button>
+              `).join('')}
+              ${sameDay.tasks.map(t => `
+                <button type="button" data-go="tasks" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium" style="background: var(--accent-soft); color: var(--accent);">
+                  <i data-lucide="check-circle-2" class="w-3 h-3"></i> ${escapeHtml(t.title.slice(0, 28))}
+                </button>
+              `).join('')}
+              ${sameDay.finance.length > 0 ? `
+                <button type="button" data-go="finance" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium" style="background: var(--amber-soft); color: var(--accent-amber);">
+                  <i data-lucide="indian-rupee" class="w-3 h-3"></i> ${sameDay.finance.length} spend(s)
+                </button>
+              ` : ''}
+              ${manualItems.map(m => `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium chip-subtle">
+                  <button type="button" data-go="${m.tab}" class="hover:underline">${escapeHtml(m.label)}: ${escapeHtml(m.title.slice(0, 24))}</button>
+                  <button type="button" data-unlink-item="${escapeHtml(entry.id)}:${escapeHtml(m.id)}" class="opacity-60 hover:opacity-100" title="Remove link">×</button>
+                </span>
+              `).join('')}
+              ${sameDay.poems.filter(p => p.id !== entry.id).length === 0 && sameDay.tasks.length === 0 && sameDay.finance.length === 0 && manualItems.length === 0 ? `
+                <span class="text-[11px]" style="color: var(--text-muted);">No items linked to this date yet.</span>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTodayView() {
+        const today = getTodayISO();
+        const dateLabel = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        const todayTasks = state.tasks.filter(t => t.dueDate === today);
+        const pendingToday = todayTasks.filter(t => !t.done).length;
+        const recentInbox = [...state.inbox].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0)).slice(0, 3);
+        const fin = getFinanceTotals();
+        const latestPoem = state.poems[0];
+
+        return `
+          <div class="space-y-6 fade-in">
+            <!-- Header -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-widest mb-1" style="color: var(--accent-2);">${dateLabel}</p>
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--text-primary);">${getGreeting()}</h1>
+              </div>
+              <span class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);">
+                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                Smart Capture Live
+              </span>
+            </div>
+
+            <!-- Function 2: Smart Capture Hero -->
+            ${renderSmartCaptureBox()}
+
+            <!-- KPI Snapshot Row -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <button type="button" data-go="tasks" class="surface-card surface-card-interactive rounded-2xl p-4 text-left">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-medium" style="color: var(--text-secondary);">Due today</span>
+                  <span class="w-7 h-7 rounded-lg flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                  </span>
+                </div>
+                <div class="text-2xl font-bold tabular-nums" style="color: var(--text-primary);">${pendingToday}</div>
+                <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">${todayTasks.length - pendingToday} completed</div>
+              </button>
+
+              <button type="button" data-go="finance" class="surface-card surface-card-interactive rounded-2xl p-4 text-left">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-medium" style="color: var(--text-secondary);">Spent today</span>
+                  <span class="w-7 h-7 rounded-lg flex items-center justify-center" style="background: var(--amber-soft); color: var(--accent-amber);">
+                    <i data-lucide="indian-rupee" class="w-4 h-4"></i>
+                  </span>
+                </div>
+                <div class="text-2xl font-bold tabular-nums" style="color: var(--text-primary);">${formatCurrency(fin.todaySpend)}</div>
+                <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">${formatCurrency(fin.monthSpend)} this month</div>
+              </button>
+
+              <button type="button" data-go="inbox" class="surface-card surface-card-interactive rounded-2xl p-4 text-left">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-medium" style="color: var(--text-secondary);">Quick Inbox</span>
+                  <span class="w-7 h-7 rounded-lg flex items-center justify-center" style="background: var(--mint-soft); color: var(--accent-2);">
+                    <i data-lucide="inbox" class="w-4 h-4"></i>
+                  </span>
+                </div>
+                <div class="text-2xl font-bold tabular-nums" style="color: var(--text-primary);">${state.inbox.length}</div>
+                <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">${state.inbox.filter(i => i.pinned).length} pinned</div>
+              </button>
+
+              <button type="button" data-go="poetry" class="surface-card surface-card-interactive rounded-2xl p-4 text-left">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-medium" style="color: var(--text-secondary);">Poems &amp; Journal</span>
+                  <span class="w-7 h-7 rounded-lg flex items-center justify-center" style="background: var(--rose-soft); color: var(--accent-rose);">
+                    <i data-lucide="feather" class="w-4 h-4"></i>
+                  </span>
+                </div>
+                <div class="text-2xl font-bold tabular-nums" style="color: var(--text-primary);">${state.poems.length + state.journal.length}</div>
+                <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">${state.poems.length} poems • ${state.journal.length} logs</div>
+              </button>
+            </div>
+
+            <!-- Main Two-Column Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+              <!-- Today's Tasks -->
+              <section class="lg:col-span-2 surface-card rounded-2xl p-5">
+                <div class="flex items-center justify-between mb-4">
+                  <h2 class="text-base font-semibold flex items-center gap-2" style="color: var(--text-primary);">
+                    <i data-lucide="calendar-check-2" class="w-4 h-4" style="color: var(--accent);"></i>
+                    Today's tasks
+                  </h2>
+                  <button type="button" data-go="tasks" class="text-xs font-medium hover:underline" style="color: var(--accent);">View all →</button>
+                </div>
+
+                <div class="space-y-2">
+                  ${todayTasks.length === 0 ? `
+                    <p class="text-sm py-6 text-center" style="color: var(--text-muted);">Nothing due today. Capture a task above!</p>
+                  ` : todayTasks.map(task => renderTaskRow(task)).join('')}
+                </div>
+              </section>
+
+              <!-- 7.4 On This Day Memories Card -->
+              <section class="surface-card rounded-2xl p-5 flex flex-col justify-between" style="background: linear-gradient(155deg, var(--bg-card) 42%, var(--rose-soft) 100%);">
+                ${(() => {
+                  const memories = getOnThisDayMemories();
+                  const mem = memories.length ? memories[state.memoryCursor % memories.length] : null;
+                  if (!mem) {
+                    return `
+                      <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider flex items-center gap-1.5 mb-3" style="color: var(--accent-rose);">
+                          <i data-lucide="history" class="w-3.5 h-3.5"></i>
+                          On This Day
+                        </span>
+                        <p class="text-sm" style="color: var(--text-secondary);">Keep writing poems and journal notes to unlock past memories here.</p>
+                      </div>
+                    `;
+                  }
+                  return `
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--accent-rose);">
+                          <i data-lucide="history" class="w-3.5 h-3.5"></i>
+                          ${escapeHtml(mem.badge)}
+                        </span>
+                        <span class="text-[11px]" style="color: var(--text-muted);">${escapeHtml(mem.dateLabel)}</span>
+                      </div>
+                      <h3 class="font-serif text-lg font-medium mb-2" style="color: var(--text-primary);">${escapeHtml(mem.title)}</h3>
+                      <p class="font-serif italic text-sm leading-relaxed whitespace-pre-line line-clamp-4" style="color: var(--text-secondary);">${escapeHtml(mem.snippet)}</p>
+                    </div>
+                    <div class="pt-4 mt-4 border-t flex items-center justify-between gap-2" style="border-color: var(--border);">
+                      ${memories.length > 1 ? `
+                        <button type="button" id="shuffleMemoryBtn" class="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-lg chip-subtle">
+                          <i data-lucide="shuffle" class="w-3 h-3"></i> Next (${(state.memoryCursor % memories.length) + 1}/${memories.length})
+                        </button>
+                      ` : `<span class="text-[11px]" style="color: var(--text-muted);">${escapeHtml(mem.tabLabel)}</span>`}
+                      <button type="button" data-go="${mem.tab}" class="text-xs font-medium hover:underline" style="color: var(--accent-rose);">Open ${escapeHtml(mem.tabLabel)} →</button>
+                    </div>
+                  `;
+                })()}
+              </section>
+            </div>
+
+            <!-- Recent Quick Inbox -->
+            <section class="surface-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base font-semibold flex items-center gap-2" style="color: var(--text-primary);">
+                  <i data-lucide="inbox" class="w-4 h-4" style="color: var(--accent-2);"></i>
+                  Recent inbox items
+                </h2>
+                <button type="button" data-go="inbox" class="text-xs font-medium hover:underline" style="color: var(--accent-2);">Open inbox →</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                ${recentInbox.length === 0 ? `
+                  <p class="text-sm col-span-3 py-4 text-center" style="color: var(--text-muted);">Inbox is clean.</p>
+                ` : recentInbox.map(item => `
+                  <div class="rounded-xl p-3.5 border flex flex-col justify-between gap-2 transition hover:-translate-y-0.5" style="background: var(--bg-subtle); border-color: var(--border);">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full chip-subtle">${escapeHtml(item.type)}</span>
+                        ${item.pinned ? `<i data-lucide="pin" class="w-3.5 h-3.5" style="color: var(--accent);"></i>` : ''}
+                      </div>
+                      <div class="text-sm font-semibold line-clamp-1" style="color: var(--text-primary);">${escapeHtml(item.title)}</div>
+                      <p class="text-xs mt-1 line-clamp-2 break-words" style="color: var(--text-secondary);">${escapeHtml(item.content)}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${(item.tags || []).map(t => `<span class="text-[10px] font-medium" style="color: var(--accent-2);">${escapeHtml(t)}</span>`).join(' ')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function buildGCalUrl(task) {
+        const d = (task.dueDate || getTodayISO()).replace(/-/g, '');
+        const title = encodeURIComponent(task.title || 'LifeHub Task');
+        const details = encodeURIComponent(task.contact ? `Contact: ${task.contact}` : 'Created from LifeHub');
+        return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${d}/${d}&details=${details}`;
+      }
+
+      function renderTaskRow(task) {
+        const priorityColor = task.priority === 'high' ? 'var(--accent-rose)' : task.priority === 'medium' ? 'var(--accent-amber)' : 'var(--accent-2)';
+        return `
+          <div class="flex items-start gap-3 p-3 rounded-xl border transition" style="background: var(--bg-subtle); border-color: var(--border);">
+            <button type="button" data-toggle-task="${task.id}" class="w-5 h-5 mt-0.5 rounded-md border flex items-center justify-center shrink-0 transition"
+              style="border-color: ${task.done ? 'var(--accent-2)' : 'var(--text-muted)'}; background: ${task.done ? 'var(--accent-2)' : 'transparent'}; color: #060911;"
+              aria-label="Toggle task">
+              ${task.done ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+            </button>
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-medium ${task.done ? 'line-through opacity-50' : ''}" style="color: var(--text-primary);">${escapeHtml(task.title)}</div>
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-[11px]" style="color: var(--text-muted);">
+                <span class="inline-flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full" style="background: ${priorityColor};"></span>
+                  ${escapeHtml(task.priority)}
+                </span>
+                <span>•</span>
+                <span>${formatFriendlyDate(task.dueDate)}</span>
+                ${(task.tags || []).map(t => `<span style="color: var(--accent);">${escapeHtml(t)}</span>`).join(' ')}
+                ${task.contact ? `
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full chip-subtle text-[10px]" style="color: var(--accent-2);">
+                    <i data-lucide="user" class="w-2.5 h-2.5"></i>
+                    ${escapeHtml(task.contact)}
+                  </span>
+                ` : ''}
+              </div>
+              ${renderAudioSnippet(task.id)}
+            </div>
+            <div class="flex items-center gap-0.5 shrink-0">
+              <a href="${buildGCalUrl(task)}" target="_blank" rel="noopener noreferrer" class="p-1.5 rounded-lg opacity-60 hover:opacity-100 transition" style="color: var(--accent);" title="Add to Google Calendar">
+                <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+              </a>
+              <button type="button" data-delete-item="tasks:${task.id}" class="p-1.5 rounded-lg opacity-50 hover:opacity-100 transition" style="color: var(--text-secondary);" title="Delete">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function extractDomain(url) {
+        if (!url) return '';
+        try {
+          const normalized = /^https?:\/\//i.test(url) ? url : 'https://' + url;
+          return new URL(normalized).hostname.replace(/^www\./, '');
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function getInboxAllTags() {
+        const set = new Set();
+        state.inbox.forEach(i => (i.tags || []).forEach(t => set.add(t.toLowerCase())));
+        return [...set].sort();
+      }
+
+      function renderInboxView() {
+        const today = getTodayISO();
+        const yesterday = addDaysISO(-1);
+        const sevenDaysAgo = addDaysISO(-7);
+        const filters = ['all', 'link', 'note', 'contact'];
+        const allTags = getInboxAllTags();
+
+        const padDate = state.scratchpadDate || today;
+        const padText = (state.dailyScratchpads && state.dailyScratchpads[padDate]) || '';
+
+        const items = state.inbox
+          .filter(i => state.inboxFilter === 'all' || i.type === state.inboxFilter)
+          .filter(i => state.inboxTagFilter === 'all' || (i.tags || []).map(t => t.toLowerCase()).includes(state.inboxTagFilter))
+          .filter(i => {
+            if (state.inboxDateFilter === 'all') return true;
+            if (state.inboxDateFilter === 'today') return i.date === today;
+            if (state.inboxDateFilter === 'yesterday') return i.date === yesterday;
+            if (state.inboxDateFilter === 'week') return i.date >= sevenDaysAgo;
+            return i.date === state.inboxDateFilter;
+          })
+          .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+        const pinnedCount = state.inbox.filter(i => i.pinned).length;
+        const linkCount = state.inbox.filter(i => i.type === 'link').length;
+
+        return `
+          <div class="space-y-5 fade-in">
+            <!-- Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 mb-0.5">
+                  <h1 class="text-2xl font-bold tracking-tight" style="color: var(--text-primary);">Quick Inbox</h1>
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-full chip-subtle">${state.inbox.length} items</span>
+                  ${pinnedCount > 0 ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);">${pinnedCount} pinned</span>` : ''}
+                </div>
+                <p class="text-sm" style="color: var(--text-secondary);">Links, quick info, contacts, and your autosaving Daily Scratchpad.</p>
+              </div>
+              <button type="button" data-add-type="inbox" class="btn-gloss self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm">
+                <i data-lucide="plus" class="w-4 h-4"></i> Add item
+              </button>
+            </div>
+
+            <!-- 3.2 Daily Notes Scratchpad -->
+            <section class="surface-card rounded-2xl p-4 sm:p-5" style="background: linear-gradient(145deg, var(--bg-card) 55%, var(--accent-soft) 100%);">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);">
+                    <i data-lucide="file-pen-line" class="w-4 h-4"></i>
+                  </span>
+                  <div>
+                    <h2 class="text-sm font-semibold" style="color: var(--text-primary);">Daily Scratchpad</h2>
+                    <span class="text-[11px]" style="color: var(--text-muted);" id="scratchpadSaveStatus">Autosaved locally</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" id="padPrevDayBtn" class="p-1.5 rounded-lg chip-subtle" title="Previous day">
+                    <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <input type="date" id="scratchpadDateInput" value="${escapeHtml(padDate)}" class="input-surface px-2.5 py-1 rounded-lg text-xs" aria-label="Scratchpad date" />
+                  <button type="button" id="padNextDayBtn" class="p-1.5 rounded-lg chip-subtle" title="Next day">
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" id="promoteScratchpadBtn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium chip-subtle" title="Save scratchpad as an Inbox note">
+                    <i data-lucide="arrow-down-to-line" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Save as note</span>
+                  </button>
+                </div>
+              </div>
+              <textarea
+                id="dailyScratchpadTextarea"
+                rows="3"
+                placeholder="Jot down rough thoughts, call notes, or today's quick reminders…"
+                class="input-surface w-full rounded-xl p-3 text-sm leading-relaxed resize-y"
+              >${escapeHtml(padText)}</textarea>
+            </section>
+
+            <!-- 3.4 Type, Date & Tag Filters -->
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5">
+                  ${filters.map(f => `
+                    <button type="button" data-inbox-filter="${f}" class="px-3.5 py-1.5 rounded-xl text-xs font-medium capitalize transition ${state.inboxFilter === f ? 'btn-gloss' : 'chip-subtle'}">
+                      ${f}${f === 'link' && linkCount > 0 ? ` (${linkCount})` : ''}
+                    </button>
+                  `).join('')}
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <select id="inboxDateFilterSelect" class="input-surface px-3 py-1.5 rounded-xl text-xs font-medium" aria-label="Filter by date">
+                    <option value="all" ${state.inboxDateFilter === 'all' ? 'selected' : ''}>All dates</option>
+                    <option value="today" ${state.inboxDateFilter === 'today' ? 'selected' : ''}>Today</option>
+                    <option value="yesterday" ${state.inboxDateFilter === 'yesterday' ? 'selected' : ''}>Yesterday</option>
+                    <option value="week" ${state.inboxDateFilter === 'week' ? 'selected' : ''}>Last 7 days</option>
+                  </select>
+                  ${(state.inboxFilter !== 'all' || state.inboxTagFilter !== 'all' || state.inboxDateFilter !== 'all') ? `
+                    <button type="button" id="resetInboxFiltersBtn" class="text-[11px] font-medium hover:underline" style="color: var(--accent-rose);">Reset</button>
+                  ` : ''}
+                </div>
+              </div>
+
+              ${allTags.length > 0 ? `
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] mr-0.5" style="color: var(--text-muted);">Tags:</span>
+                  <button type="button" data-inbox-tag="all" class="px-2.5 py-1 rounded-full text-[11px] font-medium transition ${state.inboxTagFilter === 'all' ? 'btn-gloss' : 'chip-subtle'}">All tags</button>
+                  ${allTags.map(tag => `
+                    <button type="button" data-inbox-tag="${escapeHtml(tag)}" class="px-2.5 py-1 rounded-full text-[11px] font-medium transition ${state.inboxTagFilter === tag ? 'btn-gloss' : 'chip-subtle'}">
+                      ${escapeHtml(tag)}
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${items.length === 0 ? `
+                <div class="surface-card rounded-2xl p-8 text-center md:col-span-2 text-sm" style="color: var(--text-muted);">
+                  No items match these filters yet. Try resetting filters or adding a new item.
+                </div>
+              ` : items.map(item => {
+                const isUrl = item.type === 'link' && /^https?:\/\//i.test(item.content);
+                const domain = isUrl ? extractDomain(item.content) : '';
+                return `
+                  <article class="surface-card surface-card-interactive rounded-2xl p-4 flex flex-col justify-between gap-3">
+                    <div>
+                      <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-1.5">
+                          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full chip-subtle">${escapeHtml(item.type)}</span>
+                          ${item.pinned ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);">Pinned</span>` : ''}
+                        </div>
+                        <div class="flex items-center gap-0.5">
+                          <button type="button" data-toggle-pin="${item.id}" class="p-1.5 rounded-lg nav-item" title="${item.pinned ? 'Unpin' : 'Pin'}">
+                            <i data-lucide="pin" class="w-3.5 h-3.5" style="color: ${item.pinned ? 'var(--accent)' : 'var(--text-muted)'};"></i>
+                          </button>
+                          <button type="button" data-delete-item="inbox:${item.id}" class="p-1.5 rounded-lg nav-item" title="Delete">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                          </button>
+                        </div>
+                      </div>
+
+                      <h3 class="text-sm font-semibold mb-1.5" style="color: var(--text-primary);">${escapeHtml(item.title)}</h3>
+
+                      ${isUrl ? `
+                        <div class="rounded-xl p-2.5 border flex items-center justify-between gap-2.5 mb-1" style="background: var(--bg-subtle); border-color: var(--border);">
+                          <a href="${escapeHtml(item.content)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 min-w-0 flex-1 group">
+                            <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background: var(--mint-soft); color: var(--accent-2);">
+                              <i data-lucide="globe" class="w-4 h-4"></i>
+                            </span>
+                            <div class="min-w-0">
+                              <div class="text-xs font-semibold truncate group-hover:underline" style="color: var(--accent-2);">${escapeHtml(domain)}</div>
+                              <div class="text-[11px] truncate" style="color: var(--text-muted);">${escapeHtml(item.content)}</div>
+                            </div>
+                          </a>
+                          <button type="button" data-copy-text="${escapeHtml(item.content)}" class="p-1.5 rounded-lg chip-subtle shrink-0" title="Copy link">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                          </button>
+                        </div>
+                      ` : `
+                        <p class="text-xs leading-relaxed break-words whitespace-pre-line" style="color: var(--text-secondary);">${escapeHtml(item.content)}</p>
+                      `}
+
+                      ${renderAudioSnippet(item.id)}
+                    </div>
+
+                    <div class="pt-2.5 border-t space-y-2" style="border-color: var(--border);">
+                      <div class="flex items-center justify-between text-[11px]" style="color: var(--text-muted);">
+                        <div class="flex flex-wrap gap-1.5">
+                          ${(item.tags || []).map(t => `<span style="color: var(--accent-2);">${escapeHtml(t)}</span>`).join('')}
+                        </div>
+                        <span>${formatFriendlyDate(item.date)}</span>
+                      </div>
+
+                      <!-- 3.5 One-tap move / convert -->
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[10px] uppercase tracking-wider mr-0.5" style="color: var(--text-muted);">Move to:</span>
+                        <button type="button" data-convert="${item.id}:tasks" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-medium chip-subtle">
+                          <i data-lucide="calendar-check-2" class="w-3 h-3" style="color: var(--accent);"></i> Task
+                        </button>
+                        <button type="button" data-convert="${item.id}:poetry" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-medium chip-subtle">
+                          <i data-lucide="feather" class="w-3 h-3" style="color: var(--accent-rose);"></i> Poem
+                        </button>
+                        <button type="button" data-convert="${item.id}:journal" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-medium chip-subtle">
+                          <i data-lucide="book-open" class="w-3 h-3" style="color: var(--accent-2);"></i> Journal
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function getItemsForDate(iso) {
+        return {
+          tasks: state.tasks.filter(t => t.dueDate === iso),
+          inbox: state.inbox.filter(i => i.date === iso),
+          poems: state.poems.filter(p => p.date === iso),
+          journal: state.journal.filter(j => j.date === iso),
+          finance: state.finance.filter(f => f.date === iso)
+        };
+      }
+
+      function toISODate(d) {
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      }
+
+      function renderCalendarGrid() {
+        const today = getTodayISO();
+        const selected = state.selectedCalendarDate || today;
+        const mode = state.calendarViewMode || 'month';
+        const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+        if (mode === 'week') {
+          const [sy, sm, sd] = selected.split('-').map(Number);
+          const anchor = new Date(sy, sm - 1, sd);
+          const start = new Date(anchor);
+          start.setDate(anchor.getDate() - anchor.getDay());
+          const days = [];
+          for (let i = 0; i < 7; i++) {
+            const cur = new Date(start);
+            cur.setDate(start.getDate() + i);
+            days.push(cur);
+          }
+
+          return `
+            <div class="grid grid-cols-7 gap-1.5 sm:gap-2">
+              ${days.map(cur => {
+                const iso = toISODate(cur);
+                const info = getItemsForDate(iso);
+                const isToday = iso === today;
+                const isSelected = iso === selected;
+                return `
+                  <button type="button" data-cal-date="${iso}" class="p-2 sm:p-2.5 rounded-xl border text-left flex flex-col justify-between min-h-[82px] sm:min-h-[96px] transition"
+                    style="background: ${isSelected ? 'var(--accent-soft)' : 'var(--bg-subtle)'}; border-color: ${isSelected ? 'var(--accent)' : isToday ? 'var(--accent-2)' : 'var(--border)'};">
+                    <div>
+                      <div class="text-[10px] uppercase font-medium" style="color: var(--text-muted);">${weekdays[cur.getDay()]}</div>
+                      <div class="text-sm font-bold mt-0.5" style="color: ${isToday ? 'var(--accent-2)' : 'var(--text-primary)'};">${cur.getDate()}</div>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mt-2">
+                      ${info.tasks.length ? `<span class="w-2 h-2 rounded-full" style="background: var(--accent);" title="${info.tasks.length} task(s)"></span>` : ''}
+                      ${info.poems.length ? `<span class="w-2 h-2 rounded-full" style="background: var(--accent-rose);" title="${info.poems.length} poem(s)"></span>` : ''}
+                      ${info.journal.length ? `<span class="w-2 h-2 rounded-full" style="background: var(--accent-2);" title="${info.journal.length} journal"></span>` : ''}
+                      ${info.finance.length ? `<span class="w-2 h-2 rounded-full" style="background: var(--accent-amber);" title="${info.finance.length} tx"></span>` : ''}
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        // Month grid
+        const cursor = state.calendarCursor || today.slice(0, 7);
+        const [cy, cm] = cursor.split('-').map(Number);
+        const firstDay = new Date(cy, cm - 1, 1);
+        const startOffset = firstDay.getDay();
+        const daysInMonth = new Date(cy, cm, 0).getDate();
+
+        const cells = [];
+        for (let i = 0; i < startOffset; i++) {
+          cells.push(`<div class="h-12 sm:h-16"></div>`);
+        }
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dt = new Date(cy, cm - 1, day);
+          const iso = toISODate(dt);
+          const info = getItemsForDate(iso);
+          const isToday = iso === today;
+          const isSelected = iso === selected;
+          const hasAny = info.tasks.length || info.poems.length || info.journal.length || info.finance.length;
+
+          cells.push(`
+            <button type="button" data-cal-date="${iso}" class="h-12 sm:h-16 p-1.5 sm:p-2 rounded-xl border flex flex-col justify-between items-start transition hover:border-[var(--border-strong)]"
+              style="background: ${isSelected ? 'var(--accent-soft)' : hasAny ? 'var(--bg-subtle)' : 'transparent'}; border-color: ${isSelected ? 'var(--accent)' : isToday ? 'var(--accent-2)' : 'var(--border)'};">
+              <span class="text-xs font-semibold tabular-nums" style="color: ${isToday ? 'var(--accent-2)' : isSelected ? 'var(--accent)' : 'var(--text-primary)'};">${day}</span>
+              <div class="flex flex-wrap gap-1 w-full">
+                ${info.tasks.length ? `<span class="w-1.5 h-1.5 rounded-full" style="background: var(--accent);"></span>` : ''}
+                ${info.poems.length ? `<span class="w-1.5 h-1.5 rounded-full" style="background: var(--accent-rose);"></span>` : ''}
+                ${info.journal.length ? `<span class="w-1.5 h-1.5 rounded-full" style="background: var(--accent-2);"></span>` : ''}
+                ${info.finance.length ? `<span class="w-1.5 h-1.5 rounded-full" style="background: var(--accent-amber);"></span>` : ''}
+              </div>
+            </button>
+          `);
+        }
+
+        return `
+          <div class="grid grid-cols-7 gap-1 sm:gap-1.5 mb-1.5">
+            ${weekdays.map(w => `<div class="text-center text-[10px] font-semibold uppercase tracking-wider py-1" style="color: var(--text-muted);">${w}</div>`).join('')}
+          </div>
+          <div class="grid grid-cols-7 gap-1 sm:gap-1.5">
+            ${cells.join('')}
+          </div>
+        `;
+      }
+
+      function renderTasksView() {
+        const filters = ['all', 'pending', 'done'];
+        const items = state.tasks.filter(t => {
+          if (state.taskFilter === 'pending') return !t.done;
+          if (state.taskFilter === 'done') return t.done;
+          return true;
+        });
+
+        const today = getTodayISO();
+        const cursor = state.calendarCursor || today.slice(0, 7);
+        const [cy, cm] = cursor.split('-').map(Number);
+        const monthTitle = new Date(cy, cm - 1, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+        const selected = state.selectedCalendarDate || today;
+        const selectedInfo = getItemsForDate(selected);
+
+        return `
+          <div class="space-y-5 fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h1 class="text-2xl font-bold tracking-tight" style="color: var(--text-primary);">Tasks &amp; Calendar</h1>
+                <p class="text-sm" style="color: var(--text-secondary);">Inbuilt monthly &amp; weekly calendar, contact linking, and one-tap Google Calendar export.</p>
+              </div>
+              <button type="button" data-add-type="tasks" class="btn-gloss self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm">
+                <i data-lucide="plus" class="w-4 h-4"></i> Add task
+              </button>
+            </div>
+
+            <!-- Calendar + Day Detail Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <section class="lg:col-span-2 surface-card rounded-2xl p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <div class="flex items-center gap-2">
+                    <button type="button" id="calPrevBtn" class="p-1.5 rounded-lg chip-subtle" title="Previous">
+                      <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                    <h2 class="text-sm sm:text-base font-semibold min-w-[130px] text-center" style="color: var(--text-primary);">${monthTitle}</h2>
+                    <button type="button" id="calNextBtn" class="p-1.5 rounded-lg chip-subtle" title="Next">
+                      <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" id="calTodayBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-medium chip-subtle">Today</button>
+                  </div>
+
+                  <div class="flex items-center gap-1 p-1 rounded-xl chip-subtle">
+                    <button type="button" data-cal-mode="month" class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition ${state.calendarViewMode !== 'week' ? 'btn-gloss' : ''}">Month</button>
+                    <button type="button" data-cal-mode="week" class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition ${state.calendarViewMode === 'week' ? 'btn-gloss' : ''}">Week</button>
+                  </div>
+                </div>
+
+                ${renderCalendarGrid()}
+
+                <div class="flex flex-wrap items-center gap-3 mt-4 pt-3 border-t text-[11px]" style="border-color: var(--border); color: var(--text-muted);">
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background: var(--accent);"></span>Tasks</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background: var(--accent-rose);"></span>Poems</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background: var(--accent-2);"></span>Journal</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background: var(--accent-amber);"></span>Finance</span>
+                </div>
+              </section>
+
+              <!-- Selected Day Detail Panel -->
+              <aside class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <div>
+                      <div class="text-[11px] uppercase tracking-wider font-semibold" style="color: var(--accent-2);">Selected date</div>
+                      <h3 class="text-base font-bold" style="color: var(--text-primary);">${formatFriendlyDate(selected)} <span class="text-xs font-normal" style="color: var(--text-muted);">(${selected})</span></h3>
+                    </div>
+                  </div>
+
+                  <div class="space-y-2.5 text-xs">
+                    ${selectedInfo.tasks.length === 0 && selectedInfo.poems.length === 0 && selectedInfo.journal.length === 0 && selectedInfo.finance.length === 0 ? `
+                      <p class="py-5 text-center" style="color: var(--text-muted);">Nothing logged for this date yet.</p>
+                    ` : ''}
+
+                    ${selectedInfo.tasks.map(t => `
+                      <div class="p-2.5 rounded-xl border flex items-center gap-2" style="background: var(--bg-subtle); border-color: var(--border);">
+                        <span class="w-2 h-2 rounded-full shrink-0" style="background: var(--accent);"></span>
+                        <span class="flex-1 truncate ${t.done ? 'line-through opacity-50' : ''}" style="color: var(--text-primary);">${escapeHtml(t.title)}</span>
+                      </div>
+                    `).join('')}
+
+                    ${selectedInfo.poems.map(p => `
+                      <div class="p-2.5 rounded-xl border flex items-center gap-2" style="background: var(--rose-soft); border-color: var(--border);">
+                        <i data-lucide="feather" class="w-3.5 h-3.5 shrink-0" style="color: var(--accent-rose);"></i>
+                        <span class="flex-1 truncate font-serif" style="color: var(--text-primary);">${escapeHtml(p.title)}</span>
+                      </div>
+                    `).join('')}
+
+                    ${selectedInfo.journal.map(j => `
+                      <div class="p-2.5 rounded-xl border flex items-center gap-2" style="background: var(--mint-soft); border-color: var(--border);">
+                        <i data-lucide="book-open" class="w-3.5 h-3.5 shrink-0" style="color: var(--accent-2);"></i>
+                        <span class="flex-1 truncate" style="color: var(--text-primary);">${escapeHtml(j.title)}</span>
+                      </div>
+                    `).join('')}
+
+                    ${selectedInfo.finance.map(f => `
+                      <div class="p-2.5 rounded-xl border flex items-center justify-between gap-2" style="background: var(--amber-soft); border-color: var(--border);">
+                        <span class="truncate" style="color: var(--text-primary);">${escapeHtml(f.title)}</span>
+                        <span class="font-semibold tabular-nums shrink-0" style="color: var(--accent-amber);">${formatCurrency(f.amount)}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <form id="dayQuickTaskForm" class="pt-3 border-t space-y-2" style="border-color: var(--border);">
+                  <input type="text" id="dayQuickTaskInput" placeholder="Add task for ${formatFriendlyDate(selected)}…" class="input-surface w-full px-3 py-2 rounded-xl text-xs" required />
+                  <input type="text" id="dayQuickContactInput" placeholder="Optional contact (name / phone)" class="input-surface w-full px-3 py-1.5 rounded-xl text-xs" />
+                  <button type="submit" class="btn-gloss w-full py-2 rounded-xl text-xs">Add to ${formatFriendlyDate(selected)}</button>
+                </form>
+              </aside>
+            </div>
+
+            <!-- Full Task List -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap gap-2">
+                ${filters.map(f => `
+                  <button type="button" data-task-filter="${f}" class="px-3.5 py-1.5 rounded-xl text-xs font-medium capitalize transition ${state.taskFilter === f ? 'btn-gloss' : 'chip-subtle'}">
+                    ${f}
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="surface-card rounded-2xl p-4 space-y-2">
+                ${items.length === 0 ? `
+                  <p class="text-sm py-8 text-center" style="color: var(--text-muted);">No tasks in this view.</p>
+                ` : items.map(task => renderTaskRow(task)).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function getPoetryAllTags() {
+        const set = new Set();
+        state.poems.forEach(p => (p.tags || []).forEach(t => set.add(t.toLowerCase())));
+        return [...set].sort();
+      }
+
+      function getJournalMonths() {
+        const set = new Set();
+        state.journal.forEach(j => { if (j.date && j.date.length >= 7) set.add(j.date.slice(0, 7)); });
+        return [...set].sort().reverse();
+      }
+
+      function formatMonthLabel(ym) {
+        if (!ym || ym === 'all') return 'All months';
+        const [y, m] = ym.split('-').map(Number);
+        return new Date(y, m - 1, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+      }
+
+      function renderPoetryView() {
+        const filters = ['all', 'draft', 'finished'];
+        const allTags = getPoetryAllTags();
+        const items = state.poems
+          .filter(p => state.poetryFilter === 'all' || p.status === state.poetryFilter)
+          .filter(p => state.poetryTagFilter === 'all' || (p.tags || []).map(t => t.toLowerCase()).includes(state.poetryTagFilter));
+
+        const activePoem = items.find(p => p.id === state.selectedPoemId)
+          || state.poems.find(p => p.id === state.selectedPoemId)
+          || items[0]
+          || null;
+
+        const wordCount = activePoem ? (activePoem.body.trim() ? activePoem.body.trim().split(/\s+/).length : 0) : 0;
+        const lineCount = activePoem ? (activePoem.body.trim() ? activePoem.body.split('\n').filter(l => l.trim()).length : 0) : 0;
+
+        return `
+          <div class="space-y-5 fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h1 class="text-2xl font-bold tracking-tight" style="color: var(--text-primary);">Poetry</h1>
+                <p class="text-sm" style="color: var(--text-secondary);">Distraction-free writing shelf with instant autosave, status toggles, and theme tags.</p>
+              </div>
+              <button type="button" id="newPoemInlineBtn" class="btn-gloss self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm">
+                <i data-lucide="feather" class="w-4 h-4"></i> New poem
+              </button>
+            </div>
+
+            <!-- Status & Tag Filters -->
+            <div class="space-y-2">
+              <div class="flex flex-wrap gap-1.5">
+                ${filters.map(f => `
+                  <button type="button" data-poetry-filter="${f}" class="px-3.5 py-1.5 rounded-xl text-xs font-medium capitalize transition ${state.poetryFilter === f ? 'btn-gloss' : 'chip-subtle'}">
+                    ${f}
+                  </button>
+                `).join('')}
+              </div>
+
+              ${allTags.length > 0 ? `
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] mr-0.5" style="color: var(--text-muted);">Themes:</span>
+                  <button type="button" data-poetry-tag="all" class="px-2.5 py-1 rounded-full text-[11px] font-medium transition ${state.poetryTagFilter === 'all' ? 'btn-gloss' : 'chip-subtle'}">All</button>
+                  ${allTags.map(tag => `
+                    <button type="button" data-poetry-tag="${escapeHtml(tag)}" class="px-2.5 py-1 rounded-full text-[11px] font-medium transition ${state.poetryTagFilter === tag ? 'btn-gloss' : 'chip-subtle'}">
+                      ${escapeHtml(tag)}
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Split Shelf + Distraction-Free Editor -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <!-- Shelf -->
+              <div class="lg:col-span-4 space-y-2.5">
+                ${items.length === 0 ? `
+                  <div class="surface-card rounded-2xl p-6 text-center text-xs" style="color: var(--text-muted);">No poems match this filter.</div>
+                ` : items.map(poem => {
+                  const isActive = activePoem && poem.id === activePoem.id;
+                  return `
+                    <button type="button" data-select-poem="${poem.id}" class="w-full text-left surface-card rounded-2xl p-4 transition"
+                      style="border-color: ${isActive ? 'var(--accent-rose)' : 'var(--border)'}; background: ${isActive ? 'var(--rose-soft)' : 'var(--bg-card)'};">
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full chip-subtle">${escapeHtml(poem.status)}</span>
+                        <span class="text-[10px]" style="color: var(--text-muted);">${formatFriendlyDate(poem.date)}</span>
+                      </div>
+                      <div class="font-serif text-base font-medium truncate" style="color: var(--text-primary);">${escapeHtml(poem.title || 'Untitled Draft')}</div>
+                      <p class="font-serif text-xs line-clamp-2 mt-1 opacity-80" style="color: var(--text-secondary);">${escapeHtml(poem.body || 'Empty canvas…')}</p>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Editor Canvas -->
+              <section class="lg:col-span-8 surface-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between min-h-[380px]">
+                ${activePoem ? `
+                  <div class="space-y-4 flex-1 flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style="border-color: var(--border);">
+                      <div class="flex items-center gap-2">
+                        <button type="button" id="poemStatusToggleBtn" class="px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider transition"
+                          style="background: ${activePoem.status === 'finished' ? 'var(--mint-soft)' : 'var(--rose-soft)'}; color: ${activePoem.status === 'finished' ? 'var(--accent-2)' : 'var(--accent-rose)'};">
+                          ${escapeHtml(activePoem.status)}
+                        </button>
+                        <span class="text-[11px]" style="color: var(--text-muted);" id="poemSaveStatus">Autosaved</span>
+                      </div>
+                      <button type="button" data-delete-item="poems:${activePoem.id}" class="p-1.5 rounded-lg nav-item" title="Delete poem">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+
+                    <input
+                      type="text"
+                      id="poemTitleEditor"
+                      value="${escapeHtml(activePoem.title)}"
+                      placeholder="Poem title…"
+                      class="w-full bg-transparent font-serif text-2xl sm:text-3xl font-medium focus:outline-none"
+                      style="color: var(--text-primary);"
+                    />
+
+                    <textarea
+                      id="poemBodyEditor"
+                      rows="10"
+                      placeholder="Let the lines breathe here…"
+                      class="w-full flex-1 bg-transparent font-serif text-base sm:text-lg leading-loose resize-y focus:outline-none"
+                      style="color: var(--text-secondary);"
+                    >${escapeHtml(activePoem.body)}</textarea>
+
+                    ${renderAudioSnippet(activePoem.id)}
+                  </div>
+
+                  <div class="pt-4 mt-4 border-t flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border);">
+                    <input
+                      type="text"
+                      id="poemTagsEditor"
+                      value="${escapeHtml((activePoem.tags || []).join(' '))}"
+                      placeholder="Tags e.g. #monsoon #night"
+                      class="input-surface px-3 py-1.5 rounded-xl text-xs w-full sm:w-56"
+                    />
+                    <div class="text-[11px] tabular-nums" style="color: var(--text-muted);" id="poemStatsText">
+                      ${lineCount} lines • ${wordCount} words
+                    </div>
+                  </div>
+                ` : `
+                  <div class="flex-1 flex flex-col items-center justify-center text-center py-12">
+                    <p class="text-sm mb-3" style="color: var(--text-muted);">Select a poem or start a fresh verse.</p>
+                    <button type="button" id="emptyNewPoemBtn" class="btn-gloss px-4 py-2 rounded-xl text-sm">Start writing</button>
+                  </div>
+                `}
+              </section>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderJournalView() {
+        const months = getJournalMonths();
+        const moods = ['Focused', 'Calm', 'Grateful', 'Reflective', 'Tired'];
+        const items = state.journal
+          .filter(j => state.journalMonthFilter === 'all' || (j.date && j.date.startsWith(state.journalMonthFilter)))
+          .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+        const activeEntry = items.find(j => j.id === state.selectedJournalId)
+          || state.journal.find(j => j.id === state.selectedJournalId)
+          || items[0]
+          || null;
+
+        return `
+          <div class="space-y-5 fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h1 class="text-2xl font-bold tracking-tight" style="color: var(--text-primary);">Personal Journal</h1>
+                <p class="text-sm" style="color: var(--text-secondary);">Private date-stamped reflections with mood tracking, autosave, and monthly browsing.</p>
+              </div>
+              <div class="flex items-center gap-2 self-start sm:self-auto">
+                <select id="journalMonthFilterSelect" class="input-surface px-3 py-2 rounded-xl text-xs font-medium" aria-label="Filter journal by month">
+                  <option value="all" ${state.journalMonthFilter === 'all' ? 'selected' : ''}>All months</option>
+                  ${months.map(m => `<option value="${m}" ${state.journalMonthFilter === m ? 'selected' : ''}>${formatMonthLabel(m)}</option>`).join('')}
+                </select>
+                <button type="button" id="newJournalInlineBtn" class="btn-gloss inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm">
+                  <i data-lucide="plus" class="w-4 h-4"></i> New entry
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <!-- Chronological Entry List -->
+              <div class="lg:col-span-4 space-y-2.5">
+                ${items.length === 0 ? `
+                  <div class="surface-card rounded-2xl p-6 text-center text-xs" style="color: var(--text-muted);">No entries for this month yet.</div>
+                ` : items.map(entry => {
+                  const isActive = activeEntry && entry.id === activeEntry.id;
+                  return `
+                    <button type="button" data-select-journal="${entry.id}" class="w-full text-left surface-card rounded-2xl p-4 transition"
+                      style="border-color: ${isActive ? 'var(--accent-2)' : 'var(--border)'}; background: ${isActive ? 'var(--mint-soft)' : 'var(--bg-card)'};">
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[11px] font-semibold" style="color: var(--accent-2);">${formatFriendlyDate(entry.date)}</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full chip-subtle">${escapeHtml(entry.mood)}</span>
+                      </div>
+                      <div class="text-sm font-semibold truncate" style="color: var(--text-primary);">${escapeHtml(entry.title || 'Untitled entry')}</div>
+                      <p class="text-xs line-clamp-2 mt-1 opacity-80" style="color: var(--text-secondary);">${escapeHtml(entry.body || 'Start reflecting…')}</p>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Journal Writing Canvas -->
+              <section class="lg:col-span-8 surface-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between min-h-[380px]">
+                ${activeEntry ? `
+                  <div class="space-y-4 flex-1 flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style="border-color: var(--border);">
+                      <div class="flex items-center gap-2">
+                        <input type="date" id="journalDateEditor" value="${escapeHtml(activeEntry.date || getTodayISO())}" class="input-surface px-2.5 py-1 rounded-lg text-xs" />
+                        <span class="text-[11px]" style="color: var(--text-muted);" id="journalSaveStatus">Autosaved</span>
+                      </div>
+                      <button type="button" data-delete-item="journal:${activeEntry.id}" class="p-1.5 rounded-lg nav-item" title="Delete entry">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-[11px] mr-1" style="color: var(--text-muted);">Mood:</span>
+                      ${moods.map(m => `
+                        <button type="button" data-journal-mood="${m}" class="px-2.5 py-1 rounded-full text-[11px] font-medium transition ${activeEntry.mood === m ? 'btn-gloss' : 'chip-subtle'}">
+                          ${m}
+                        </button>
+                      `).join('')}
+                    </div>
+
+                    <input
+                      type="text"
+                      id="journalTitleEditor"
+                      value="${escapeHtml(activeEntry.title)}"
+                      placeholder="Entry headline…"
+                      class="w-full bg-transparent text-xl sm:text-2xl font-bold tracking-tight focus:outline-none"
+                      style="color: var(--text-primary);"
+                    />
+
+                    <textarea
+                      id="journalBodyEditor"
+                      rows="10"
+                      placeholder="Write freely about your day, wins, or thoughts…"
+                      class="w-full flex-1 bg-transparent text-sm sm:text-base leading-relaxed resize-y focus:outline-none"
+                      style="color: var(--text-secondary);"
+                    >${escapeHtml(activeEntry.body)}</textarea>
+
+                    ${renderAudioSnippet(activeEntry.id)}
+                    ${renderCrossLinksPanel(activeEntry)}
+                  </div>
+                ` : `
+                  <div class="flex-1 flex flex-col items-center justify-center text-center py-12">
+                    <p class="text-sm mb-3" style="color: var(--text-muted);">Start your first journal reflection.</p>
+                    <button type="button" id="emptyNewJournalBtn" class="btn-gloss px-4 py-2 rounded-xl text-sm">Write today's entry</button>
+                  </div>
+                `}
+              </section>
+            </div>
+          </div>
+        `;
+      }
+
+      const RECEIPT_STORE = {};
+
+      const FREE_UPI_APPS_SCRIPT = `// Free Gmail Bank/UPI Alert -> Google Sheet Parser (LifeHub Fn 6.4)
+// 1. Open script.google.com -> New Project -> Paste this code
+// 2. Replace SHEET_ID below with your Google Sheet ID
+// 3. Run parseBankAlerts() once to grant Gmail + Sheets permission
+// 4. Add a Time-driven Trigger: every 15 minutes
+
+const SHEET_ID = 'PASTE_YOUR_GOOGLE_SHEET_ID_HERE';
+
+function parseBankAlerts() {
+  const sheet = SpreadsheetApp.openById(SHEET_ID).getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['Date', 'Description', 'Amount', 'Type', 'Category', 'Note']);
+  }
+
+  const query = 'is:unread (debited OR credited OR "UPI" OR "paid to") (Rs OR INR OR ₹)';
+  const threads = GmailApp.search(query, 0, 20);
+
+  threads.forEach(thread => {
+    thread.getMessages().forEach(msg => {
+      if (!msg.isUnread()) return;
+      const body = msg.getPlainBody() || '';
+      const amtMatch = body.match(/(?:Rs\.?|INR|₹)\s*([\d,]+(?:\.\d{1,2})?)/i);
+      if (!amtMatch) return;
+
+      const amount = parseFloat(amtMatch[1].replace(/,/g, ''));
+      const isIncome = /credited|received|refund/i.test(body);
+      const dateStr = Utilities.formatDate(msg.getDate(), 'Asia/Kolkata', 'yyyy-MM-dd');
+      const subject = (msg.getSubject() || 'Bank Alert').slice(0, 60);
+
+      sheet.appendRow([
+        dateStr,
+        subject,
+        amount,
+        isIncome ? 'income' : 'expense',
+        isIncome ? 'Income' : 'Other',
+        'Gmail Auto-Parser'
+      ]);
+      msg.markRead();
+    });
+  });
+}`;
+
+      function getFinanceCategoryBreakdown() {
+        const monthPrefix = getTodayISO().slice(0, 7);
+        const map = {};
+        let total = 0;
+        state.finance.forEach(tx => {
+          if (tx.kind === 'expense' && tx.date && tx.date.startsWith(monthPrefix)) {
+            const c = tx.category || 'Other';
+            const a = Number(tx.amount) || 0;
+            map[c] = (map[c] || 0) + a;
+            total += a;
+          }
+        });
+        return {
+          total,
+          rows: Object.entries(map).sort((a, b) => b[1] - a[1])
+        };
+      }
+
+      function renderFinanceView() {
+        const fin = getFinanceTotals();
+        const breakdown = getFinanceCategoryBreakdown();
+        const cats = ['all', 'Food', 'Travel', 'Bills', 'Shopping', 'Health', 'Income', 'Other'];
+        const barColors = {
+          Food: 'var(--accent-rose)',
+          Travel: 'var(--accent)',
+          Bills: 'var(--accent-amber)',
+          Shopping: 'var(--accent-2)',
+          Health: '#A78BFA',
+          Other: 'var(--text-muted)'
+        };
+
+        const filtered = state.finance.filter(tx => state.financeCategoryFilter === 'all' || tx.category === state.financeCategoryFilter);
+
+        return `
+          <div class="space-y-5 fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h1 class="text-2xl font-bold tracking-tight" style="color: var(--text-primary);">Finance</h1>
+                <p class="text-sm" style="color: var(--text-secondary);">₹ tracking, category breakdown, receipt attachments, and free Gmail/UPI auto-parser.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium chip-subtle">
+                  <i data-lucide="upload" class="w-3.5 h-3.5" style="color: var(--accent-2);"></i>
+                  Import CSV
+                  <input type="file" id="financeCsvInput" accept=".csv,text/csv" class="hidden" />
+                </label>
+                <button type="button" id="toggleUpiScriptBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium chip-subtle">
+                  <i data-lucide="bot" class="w-3.5 h-3.5" style="color: var(--accent);"></i>
+                  Auto-UPI Script
+                </button>
+                <button type="button" data-add-type="finance" class="btn-gloss inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm">
+                  <i data-lucide="plus" class="w-4 h-4"></i> Log entry
+                </button>
+              </div>
+            </div>
+
+            <!-- 6.4 Free Google Apps Script Panel (toggled) -->
+            <section id="upiScriptPanel" class="hidden surface-card rounded-2xl p-4 sm:p-5 space-y-3 fade-in" style="background: linear-gradient(155deg, var(--bg-card) 45%, var(--accent-soft) 100%);">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-sm font-semibold flex items-center gap-2" style="color: var(--text-primary);">
+                    <i data-lucide="zap" class="w-4 h-4" style="color: var(--accent-2);"></i>
+                    Free Gmail Bank/UPI Alert Auto-Parser
+                  </h2>
+                  <p class="text-xs mt-0.5" style="color: var(--text-secondary);">Runs free inside your Google account every 15 mins → logs to Google Sheet → import CSV here.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="copyUpiScriptBtn" class="btn-gloss inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Script
+                  </button>
+                  <button type="button" id="closeUpiScriptBtn" class="p-1.5 rounded-lg chip-subtle" title="Close">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+              <pre class="rounded-xl p-3 text-[11px] leading-relaxed overflow-x-auto border" style="background: rgba(6,9,17,0.72); border-color: var(--border); color: var(--accent);">${escapeHtml(FREE_UPI_APPS_SCRIPT)}</pre>
+            </section>
+
+            <!-- Summary KPIs -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="surface-card rounded-2xl p-4">
+                <div class="text-xs font-medium mb-1" style="color: var(--text-secondary);">Spent this month</div>
+                <div class="text-2xl font-bold tabular-nums" style="color: var(--accent-rose);">${formatCurrency(fin.monthSpend)}</div>
+              </div>
+              <div class="surface-card rounded-2xl p-4">
+                <div class="text-xs font-medium mb-1" style="color: var(--text-secondary);">Income this month</div>
+                <div class="text-2xl font-bold tabular-nums" style="color: var(--accent-2);">${formatCurrency(fin.monthIncome)}</div>
+              </div>
+              <div class="surface-card rounded-2xl p-4">
+                <div class="text-xs font-medium mb-1" style="color: var(--text-secondary);">Net balance</div>
+                <div class="text-2xl font-bold tabular-nums" style="color: var(--text-primary);">${formatCurrency(fin.net)}</div>
+              </div>
+            </div>
+
+            <!-- 6.2 Category Breakdown Bars -->
+            ${breakdown.rows.length > 0 ? `
+              <section class="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-sm font-semibold" style="color: var(--text-primary);">This month by category</h2>
+                  <span class="text-xs font-medium tabular-nums" style="color: var(--text-muted);">${formatCurrency(breakdown.total)} total</span>
+                </div>
+                <div class="space-y-2.5">
+                  ${breakdown.rows.map(([cat, amt]) => {
+                    const pct = breakdown.total > 0 ? Math.round((amt / breakdown.total) * 100) : 0;
+                    const color = barColors[cat] || 'var(--accent)';
+                    return `
+                      <div class="space-y-1">
+                        <div class="flex items-center justify-between text-xs">
+                          <span class="font-medium" style="color: var(--text-primary);">${escapeHtml(cat)}</span>
+                          <span class="tabular-nums" style="color: var(--text-secondary);">${formatCurrency(amt)} <span style="color: var(--text-muted);">(${pct}%)</span></span>
+                        </div>
+                        <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--bg-subtle);">
+                          <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background: ${color};"></div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </section>
+            ` : ''}
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap gap-1.5">
+              ${cats.map(c => `
+                <button type="button" data-fin-cat="${c}" class="px-3 py-1.5 rounded-xl text-xs font-medium capitalize transition ${state.financeCategoryFilter === c ? 'btn-gloss' : 'chip-subtle'}">
+                  ${c}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Transactions List with 6.3 Receipt Attachment -->
+            <div class="surface-card rounded-2xl overflow-hidden">
+              <div class="divide-y" style="border-color: var(--border);">
+                ${filtered.length === 0 ? `
+                  <p class="text-sm py-8 text-center" style="color: var(--text-muted);">No transactions in this category yet.</p>
+                ` : filtered.map(tx => {
+                  const receiptUrl = RECEIPT_STORE[tx.id];
+                  return `
+                    <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 transition hover:bg-white/[0.03]" style="border-color: var(--border);">
+                      <div class="min-w-0 flex-1">
+                        <div class="text-sm font-medium truncate flex items-center gap-2" style="color: var(--text-primary);">
+                          ${escapeHtml(tx.title)}
+                          ${receiptUrl ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full" style="background: var(--mint-soft); color: var(--accent-2);">Receipt</span>` : ''}
+                        </div>
+                        <div class="text-[11px] flex flex-wrap items-center gap-1.5 mt-0.5" style="color: var(--text-muted);">
+                          <span>${escapeHtml(tx.category)}</span>
+                          <span>•</span>
+                          <span>${formatFriendlyDate(tx.date)}</span>
+                          ${tx.note ? `<span>•</span><span>${escapeHtml(tx.note)}</span>` : ''}
+                        </div>
+                        ${receiptUrl ? `
+                          <img src="${receiptUrl}" alt="Receipt" class="mt-2 max-h-28 rounded-xl border cursor-pointer" style="border-color: var(--border);" data-preview-receipt="${tx.id}" />
+                        ` : ''}
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-semibold tabular-nums mr-1" style="color: ${tx.kind === 'income' ? 'var(--accent-2)' : 'var(--accent-amber)'};">
+                          ${tx.kind === 'income' ? '+' : '-'}${formatCurrency(tx.amount)}
+                        </span>
+                        <label class="cursor-pointer p-1.5 rounded-lg opacity-60 hover:opacity-100 chip-subtle" title="Attach receipt / UPI screenshot">
+                          <i data-lucide="paperclip" class="w-3.5 h-3.5"></i>
+                          <input type="file" accept="image/*" class="hidden" data-attach-receipt="${tx.id}" />
+                        </label>
+                        <button type="button" data-delete-item="finance:${tx.id}" class="p-1.5 rounded-lg opacity-50 hover:opacity-100" title="Delete">
+                          <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderView() {
+        const container = document.getElementById('viewContainer');
+        if (state.activeTab === 'today') container.innerHTML = renderTodayView();
+        else if (state.activeTab === 'inbox') container.innerHTML = renderInboxView();
+        else if (state.activeTab === 'tasks') container.innerHTML = renderTasksView();
+        else if (state.activeTab === 'poetry') container.innerHTML = renderPoetryView();
+        else if (state.activeTab === 'journal') container.innerHTML = renderJournalView();
+        else if (state.activeTab === 'finance') container.innerHTML = renderFinanceView();
+
+        bindViewListeners();
+      }
+
+      function bindViewListeners() {
+        document.querySelectorAll('[data-go]').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.go));
+        });
+
+        // Smart Capture bindings
+        const capInput = document.getElementById('smartCaptureInput');
+        if (capInput) {
+          autoGrowTextarea(capInput);
+          updateRoutePreview();
+          updateCaptureUIState();
+
+          capInput.addEventListener('input', (e) => {
+            captureDraftText = e.target.value;
+            autoGrowTextarea(e.target);
+            updateRoutePreview();
+          });
+
+          capInput.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey || !e.shiftKey) && e.key === 'Enter' && !captureDraftText.includes('#poem')) {
+              e.preventDefault();
+              commitSmartCapture();
+            } else if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+              e.preventDefault();
+              commitSmartCapture();
+            }
+          });
+        }
+
+        const capSubmit = document.getElementById('smartCaptureSubmitBtn');
+        if (capSubmit) capSubmit.addEventListener('click', commitSmartCapture);
+
+        const voiceMicBtn = document.getElementById('voiceMicBtn');
+        if (voiceMicBtn) voiceMicBtn.addEventListener('click', toggleVoiceTranscript);
+
+        const audioClipBtn = document.getElementById('audioClipBtn');
+        if (audioClipBtn) audioClipBtn.addEventListener('click', toggleAudioClipRecording);
+
+        const removeClipBtn = document.getElementById('removePendingClipBtn');
+        if (removeClipBtn) {
+          removeClipBtn.addEventListener('click', () => {
+            pendingAudioUrl = null;
+            pendingAudioDuration = 0;
+            renderAll();
+          });
+        }
+
+        const sampleTexts = [
+          '₹240 lunch',
+          'Submit report Friday 4pm',
+          '#poem Night sky\nSilver clouds drift past the glass\nquiet neon starts to pass',
+          'Read later https://web.dev/learn/pwa',
+          '#journal Focused session building Smart Capture today.'
+        ];
+        document.querySelectorAll('[data-sample-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.sampleIdx);
+            captureDraftText = sampleTexts[idx] || '';
+            const input = document.getElementById('smartCaptureInput');
+            if (input) {
+              input.value = captureDraftText;
+              autoGrowTextarea(input);
+              input.focus();
+            }
+            updateRoutePreview();
+          });
+        });
+
+        document.querySelectorAll('[data-add-type]').forEach(btn => {
+          btn.addEventListener('click', () => openQuickAddModal(btn.dataset.addType));
+        });
+
+        document.querySelectorAll('[data-toggle-task]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const task = state.tasks.find(t => t.id === btn.dataset.toggleTask);
+            if (task) {
+              task.done = !task.done;
+              saveState();
+              renderAll();
+              showToast(task.done ? 'Task completed' : 'Task reopened');
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-toggle-pin]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = state.inbox.find(i => i.id === btn.dataset.togglePin);
+            if (item) {
+              item.pinned = !item.pinned;
+              saveState();
+              renderAll();
+              showToast(item.pinned ? 'Pinned to top' : 'Unpinned');
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-inbox-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.inboxFilter = btn.dataset.inboxFilter;
+            saveState();
+            renderAll();
+          });
+        });
+
+        document.querySelectorAll('[data-inbox-tag]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.inboxTagFilter = btn.dataset.inboxTag;
+            saveState();
+            renderAll();
+          });
+        });
+
+        const dateFilterSel = document.getElementById('inboxDateFilterSelect');
+        if (dateFilterSel) {
+          dateFilterSel.addEventListener('change', (e) => {
+            state.inboxDateFilter = e.target.value;
+            saveState();
+            renderAll();
+          });
+        }
+
+        const resetFiltersBtn = document.getElementById('resetInboxFiltersBtn');
+        if (resetFiltersBtn) {
+          resetFiltersBtn.addEventListener('click', () => {
+            state.inboxFilter = 'all';
+            state.inboxTagFilter = 'all';
+            state.inboxDateFilter = 'all';
+            saveState();
+            renderAll();
+          });
+        }
+
+        // Daily Scratchpad listeners
+        const padTextarea = document.getElementById('dailyScratchpadTextarea');
+        const padStatus = document.getElementById('scratchpadSaveStatus');
+        if (padTextarea) {
+          padTextarea.addEventListener('input', (e) => {
+            const dKey = state.scratchpadDate || getTodayISO();
+            if (!state.dailyScratchpads) state.dailyScratchpads = {};
+            state.dailyScratchpads[dKey] = e.target.value;
+            saveState();
+            if (padStatus) padStatus.textContent = 'Saved ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+          });
+        }
+
+        const padDateInput = document.getElementById('scratchpadDateInput');
+        if (padDateInput) {
+          padDateInput.addEventListener('change', (e) => {
+            if (e.target.value) {
+              state.scratchpadDate = e.target.value;
+              saveState();
+              renderAll();
+            }
+          });
+        }
+
+        function shiftScratchpadDate(days) {
+          const cur = state.scratchpadDate || getTodayISO();
+          const [y, m, d] = cur.split('-').map(Number);
+          const dt = new Date(y, m - 1, d);
+          dt.setDate(dt.getDate() + days);
+          const pad = (n) => String(n).padStart(2, '0');
+          state.scratchpadDate = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+          saveState();
+          renderAll();
+        }
+        const padPrevBtn = document.getElementById('padPrevDayBtn');
+        if (padPrevBtn) padPrevBtn.addEventListener('click', () => shiftScratchpadDate(-1));
+        const padNextBtn = document.getElementById('padNextDayBtn');
+        if (padNextBtn) padNextBtn.addEventListener('click', () => shiftScratchpadDate(1));
+
+        const promotePadBtn = document.getElementById('promoteScratchpadBtn');
+        if (promotePadBtn) {
+          promotePadBtn.addEventListener('click', () => {
+            const dKey = state.scratchpadDate || getTodayISO();
+            const txt = ((state.dailyScratchpads && state.dailyScratchpads[dKey]) || '').trim();
+            if (!txt) {
+              showToast('Scratchpad is empty');
+              return;
+            }
+            state.inbox.unshift({
+              id: `inb-pad-${Date.now()}`,
+              type: 'note',
+              title: `Scratchpad — ${formatFriendlyDate(dKey)}`,
+              content: txt,
+              tags: ['#daily'],
+              pinned: false,
+              date: dKey
+            });
+            saveState();
+            renderAll();
+            showToast('Saved scratchpad to Quick Inbox');
+          });
+        }
+
+        // Copy URL fallback
+        document.querySelectorAll('[data-copy-text]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const text = btn.dataset.copyText;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(() => showToast('Link copied')).catch(() => {
+                fallbackCopy(text);
+              });
+            } else {
+              fallbackCopy(text);
+            }
+          });
+        });
+
+        function fallbackCopy(text) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast('Link copied'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+
+        // One-tap convert Inbox item → Task / Poem / Journal
+        document.querySelectorAll('[data-convert]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const [id, target] = btn.dataset.convert.split(':');
+            const idx = state.inbox.findIndex(i => i.id === id);
+            if (idx === -1) return;
+            const item = state.inbox[idx];
+            const today = getTodayISO();
+            const newId = `${target}-${Date.now()}`;
+            if (sessionAudioUrls[id]) {
+              sessionAudioUrls[newId] = sessionAudioUrls[id];
+              delete sessionAudioUrls[id];
+            }
+
+            if (target === 'tasks') {
+              state.tasks.unshift({
+                id: newId,
+                title: item.title,
+                dueDate: item.date || today,
+                priority: 'medium',
+                done: false,
+                tags: item.tags || []
+              });
+            } else if (target === 'poetry') {
+              state.poems.unshift({
+                id: newId,
+                title: item.title,
+                body: item.content,
+                tags: item.tags || [],
+                status: 'draft',
+                date: item.date || today
+              });
+            } else if (target === 'journal') {
+              state.journal.unshift({
+                id: newId,
+                title: item.title,
+                body: item.content,
+                mood: 'Reflective',
+                date: item.date || today
+              });
+            }
+
+            state.inbox.splice(idx, 1);
+            saveState();
+            renderAll();
+            const label = target === 'tasks' ? 'Tasks' : target === 'poetry' ? 'Poetry' : 'Journal';
+            showToast(`Moved to ${label}`);
+          });
+        });
+
+        document.querySelectorAll('[data-task-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.taskFilter = btn.dataset.taskFilter;
+            saveState();
+            renderAll();
+          });
+        });
+
+        document.querySelectorAll('[data-cal-mode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.calendarViewMode = btn.dataset.calMode;
+            saveState();
+            renderAll();
+          });
+        });
+
+        document.querySelectorAll('[data-cal-date]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedCalendarDate = btn.dataset.calDate;
+            state.calendarCursor = btn.dataset.calDate.slice(0, 7);
+            saveState();
+            renderAll();
+          });
+        });
+
+        const calPrevBtn = document.getElementById('calPrevBtn');
+        const calNextBtn = document.getElementById('calNextBtn');
+        const calTodayBtn = document.getElementById('calTodayBtn');
+
+        function shiftCalendar(dir) {
+          const mode = state.calendarViewMode || 'month';
+          if (mode === 'week') {
+            const cur = state.selectedCalendarDate || getTodayISO();
+            const [y, m, d] = cur.split('-').map(Number);
+            const dt = new Date(y, m - 1, d + dir * 7);
+            const iso = toISODate(dt);
+            state.selectedCalendarDate = iso;
+            state.calendarCursor = iso.slice(0, 7);
+          } else {
+            const cur = state.calendarCursor || getTodayISO().slice(0, 7);
+            const [y, m] = cur.split('-').map(Number);
+            const dt = new Date(y, m - 1 + dir, 1);
+            const pad = (n) => String(n).padStart(2, '0');
+            state.calendarCursor = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}`;
+          }
+          saveState();
+          renderAll();
+        }
+        if (calPrevBtn) calPrevBtn.addEventListener('click', () => shiftCalendar(-1));
+        if (calNextBtn) calNextBtn.addEventListener('click', () => shiftCalendar(1));
+        if (calTodayBtn) {
+          calTodayBtn.addEventListener('click', () => {
+            const t = getTodayISO();
+            state.selectedCalendarDate = t;
+            state.calendarCursor = t.slice(0, 7);
+            saveState();
+            renderAll();
+          });
+        }
+
+        const dayForm = document.getElementById('dayQuickTaskForm');
+        if (dayForm) {
+          dayForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('dayQuickTaskInput').value.trim();
+            if (!title) return;
+            const contact = document.getElementById('dayQuickContactInput').value.trim();
+            state.tasks.unshift({
+              id: `tasks-${Date.now()}`,
+              title,
+              dueDate: state.selectedCalendarDate || getTodayISO(),
+              priority: 'medium',
+              done: false,
+              contact,
+              tags: []
+            });
+            saveState();
+            renderAll();
+            showToast('Task added to ' + formatFriendlyDate(state.selectedCalendarDate || getTodayISO()));
+          });
+        }
+
+        document.querySelectorAll('[data-poetry-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.poetryFilter = btn.dataset.poetryFilter;
+            saveState();
+            renderAll();
+          });
+        });
+
+        document.querySelectorAll('[data-poetry-tag]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.poetryTagFilter = btn.dataset.poetryTag;
+            saveState();
+            renderAll();
+          });
+        });
+
+        document.querySelectorAll('[data-select-poem]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedPoemId = btn.dataset.selectPoem;
+            saveState();
+            renderAll();
+          });
+        });
+
+        function createInlinePoem() {
+          const id = `poems-${Date.now()}`;
+          state.poems.unshift({
+            id,
+            title: 'Untitled Draft',
+            body: '',
+            tags: [],
+            status: 'draft',
+            date: getTodayISO()
+          });
+          state.selectedPoemId = id;
+          state.poetryFilter = 'all';
+          state.poetryTagFilter = 'all';
+          saveState();
+          renderAll();
+          const t = document.getElementById('poemTitleEditor');
+          if (t) { t.focus(); t.select(); }
+        }
+        const newPoemBtn = document.getElementById('newPoemInlineBtn');
+        if (newPoemBtn) newPoemBtn.addEventListener('click', createInlinePoem);
+        const emptyPoemBtn = document.getElementById('emptyNewPoemBtn');
+        if (emptyPoemBtn) emptyPoemBtn.addEventListener('click', createInlinePoem);
+
+        const activePoemObj = state.poems.find(p => p.id === state.selectedPoemId) || state.poems[0];
+        const poemTitleEd = document.getElementById('poemTitleEditor');
+        const poemBodyEd = document.getElementById('poemBodyEditor');
+        const poemTagsEd = document.getElementById('poemTagsEditor');
+        const poemStatusEl = document.getElementById('poemSaveStatus');
+        const poemStatsEl = document.getElementById('poemStatsText');
+
+        function markPoemSaved() {
+          saveState();
+          if (poemStatusEl) poemStatusEl.textContent = 'Saved ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        if (poemTitleEd && activePoemObj) {
+          poemTitleEd.addEventListener('input', (e) => {
+            activePoemObj.title = e.target.value;
+            markPoemSaved();
+          });
+        }
+        if (poemBodyEd && activePoemObj) {
+          poemBodyEd.addEventListener('input', (e) => {
+            activePoemObj.body = e.target.value;
+            const wc = activePoemObj.body.trim() ? activePoemObj.body.trim().split(/\s+/).length : 0;
+            const lc = activePoemObj.body.trim() ? activePoemObj.body.split('\n').filter(l => l.trim()).length : 0;
+            if (poemStatsEl) poemStatsEl.textContent = `${lc} lines • ${wc} words`;
+            markPoemSaved();
+          });
+        }
+        if (poemTagsEd && activePoemObj) {
+          poemTagsEd.addEventListener('input', (e) => {
+            activePoemObj.tags = normalizeTags(e.target.value);
+            markPoemSaved();
+          });
+        }
+        const poemStatusBtn = document.getElementById('poemStatusToggleBtn');
+        if (poemStatusBtn && activePoemObj) {
+          poemStatusBtn.addEventListener('click', () => {
+            activePoemObj.status = activePoemObj.status === 'finished' ? 'draft' : 'finished';
+            saveState();
+            renderAll();
+            showToast(`Marked as ${activePoemObj.status}`);
+          });
+        }
+
+        // Journal listeners
+        const jMonthSel = document.getElementById('journalMonthFilterSelect');
+        if (jMonthSel) {
+          jMonthSel.addEventListener('change', (e) => {
+            state.journalMonthFilter = e.target.value;
+            saveState();
+            renderAll();
+          });
+        }
+
+        document.querySelectorAll('[data-select-journal]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedJournalId = btn.dataset.selectJournal;
+            saveState();
+            renderAll();
+          });
+        });
+
+        function createInlineJournal() {
+          const id = `journal-${Date.now()}`;
+          state.journal.unshift({
+            id,
+            title: 'Today\'s reflection',
+            body: '',
+            mood: 'Reflective',
+            date: getTodayISO()
+          });
+          state.selectedJournalId = id;
+          state.journalMonthFilter = 'all';
+          saveState();
+          renderAll();
+          const t = document.getElementById('journalTitleEditor');
+          if (t) { t.focus(); t.select(); }
+        }
+        const newJBtn = document.getElementById('newJournalInlineBtn');
+        if (newJBtn) newJBtn.addEventListener('click', createInlineJournal);
+        const emptyJBtn = document.getElementById('emptyNewJournalBtn');
+        if (emptyJBtn) emptyJBtn.addEventListener('click', createInlineJournal);
+
+        const activeJObj = state.journal.find(j => j.id === state.selectedJournalId) || state.journal[0];
+        const jTitleEd = document.getElementById('journalTitleEditor');
+        const jBodyEd = document.getElementById('journalBodyEditor');
+        const jDateEd = document.getElementById('journalDateEditor');
+        const jStatusEl = document.getElementById('journalSaveStatus');
+
+        function markJournalSaved() {
+          saveState();
+          if (jStatusEl) jStatusEl.textContent = 'Saved ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        if (jTitleEd && activeJObj) {
+          jTitleEd.addEventListener('input', (e) => {
+            activeJObj.title = e.target.value;
+            markJournalSaved();
+          });
+        }
+        if (jBodyEd && activeJObj) {
+          jBodyEd.addEventListener('input', (e) => {
+            activeJObj.body = e.target.value;
+            markJournalSaved();
+          });
+        }
+        if (jDateEd && activeJObj) {
+          jDateEd.addEventListener('change', (e) => {
+            activeJObj.date = e.target.value || getTodayISO();
+            markJournalSaved();
+            renderAll();
+          });
+        }
+        document.querySelectorAll('[data-journal-mood]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!activeJObj) return;
+            activeJObj.mood = btn.dataset.journalMood;
+            saveState();
+            renderAll();
+          });
+        });
+
+        // Function 6 Finance listeners
+        document.querySelectorAll('[data-fin-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.financeCategoryFilter = btn.dataset.finCat;
+            saveState();
+            renderAll();
+          });
+        });
+
+        const toggleUpiBtn = document.getElementById('toggleUpiScriptBtn');
+        const closeUpiBtn = document.getElementById('closeUpiScriptBtn');
+        const upiPanel = document.getElementById('upiScriptPanel');
+        if (toggleUpiBtn && upiPanel) {
+          toggleUpiBtn.addEventListener('click', () => upiPanel.classList.toggle('hidden'));
+        }
+        if (closeUpiBtn && upiPanel) {
+          closeUpiBtn.addEventListener('click', () => upiPanel.classList.add('hidden'));
+        }
+
+        const copyUpiBtn = document.getElementById('copyUpiScriptBtn');
+        if (copyUpiBtn) {
+          copyUpiBtn.addEventListener('click', () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(FREE_UPI_APPS_SCRIPT).then(() => showToast('Apps Script copied!')).catch(() => showToast('Select & copy manually'));
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = FREE_UPI_APPS_SCRIPT;
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); showToast('Apps Script copied!'); } catch (e) {}
+              document.body.removeChild(ta);
+            }
+          });
+        }
+
+        document.querySelectorAll('[data-attach-receipt]').forEach(input => {
+          input.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const txId = input.dataset.attachReceipt;
+            RECEIPT_STORE[txId] = URL.createObjectURL(file);
+            renderAll();
+            showToast('Receipt attached (session preview)');
+          });
+        });
+
+        const csvInput = document.getElementById('financeCsvInput');
+        if (csvInput) {
+          csvInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              const lines = String(reader.result || '').split(/\r?\n/).filter(Boolean);
+              let added = 0;
+              lines.forEach((line, idx) => {
+                if (idx === 0 && /date|amount|description/i.test(line)) return;
+                const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
+                if (cols.length >= 3) {
+                  const date = cols[0] || getTodayISO();
+                  const title = cols[1] || 'Imported transaction';
+                  const amount = parseFloat(cols[2]);
+                  if (!isNaN(amount) && amount > 0) {
+                    const kind = (cols[3] || '').toLowerCase() === 'income' ? 'income' : 'expense';
+                    const category = cols[4] || guessFinanceCategory(title, kind);
+                    const note = cols[5] || 'CSV Import';
+                    const dup = state.finance.some(f => f.date === date && f.title === title && Number(f.amount) === amount);
+                    if (!dup) {
+                      state.finance.unshift({
+                        id: `fin-csv-${Date.now()}-${idx}`,
+                        date, title, amount, kind, category, note
+                      });
+                      added++;
+                    }
+                  }
+                }
+              });
+              saveState();
+              renderAll();
+              showToast(`Imported ${added} transaction(s)`);
+            };
+            reader.readAsText(file);
+          });
+        }
+
+        // Function 7 listeners
+        const shuffleBtn = document.getElementById('shuffleMemoryBtn');
+        if (shuffleBtn) {
+          shuffleBtn.addEventListener('click', () => {
+            state.memoryCursor = (state.memoryCursor || 0) + 1;
+            saveState();
+            renderAll();
+          });
+        }
+
+        const addLinkBtn = document.getElementById('addManualLinkBtn');
+        if (addLinkBtn) {
+          addLinkBtn.addEventListener('click', () => {
+            const ownerId = addLinkBtn.dataset.linkOwner;
+            const picker = document.getElementById('manualLinkPicker');
+            const targetId = picker ? picker.value : '';
+            if (!targetId) {
+              showToast('Choose an item to link');
+              return;
+            }
+            if (!state.crossLinks) state.crossLinks = {};
+            if (!Array.isArray(state.crossLinks[ownerId])) state.crossLinks[ownerId] = [];
+            if (!state.crossLinks[ownerId].includes(targetId)) {
+              state.crossLinks[ownerId].push(targetId);
+              saveState();
+              renderAll();
+              showToast('Linked item added');
+            }
+          });
+        }
+
+        document.querySelectorAll('[data-unlink-item]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const [ownerId, targetId] = btn.dataset.unlinkItem.split(':');
+            if (state.crossLinks && Array.isArray(state.crossLinks[ownerId])) {
+              state.crossLinks[ownerId] = state.crossLinks[ownerId].filter(x => x !== targetId);
+              saveState();
+              renderAll();
+              showToast('Link removed');
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-preview-receipt]').forEach(img => {
+          img.addEventListener('click', () => {
+            const lb = document.getElementById('receiptLightbox');
+            const lbImg = document.getElementById('receiptLightboxImg');
+            if (lb && lbImg) {
+              lbImg.src = img.src;
+              lb.classList.remove('hidden');
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-delete-item]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const [bucket, id] = btn.dataset.deleteItem.split(':');
+            if (Array.isArray(state[bucket])) {
+              state[bucket] = state[bucket].filter(x => x.id !== id);
+              delete sessionAudioUrls[id];
+              saveState();
+              renderAll();
+              showToast('Deleted');
+            }
+          });
+        });
+      }
+
+      /* ---------------- GLOBAL SEARCH ---------------- */
+
+      function performSearch(query) {
+        const q = query.trim().toLowerCase();
+        const dropdown = document.getElementById('searchDropdown');
+        const listEl = document.getElementById('searchResultsList');
+        const clearBtn = document.getElementById('clearSearchBtn');
+
+        clearBtn.classList.toggle('hidden', q.length === 0);
+
+        if (!q) {
+          dropdown.classList.add('hidden');
+          return;
+        }
+
+        const results = [];
+        const match = (fields) => fields.some(f => String(f || '').toLowerCase().includes(q));
+
+        state.inbox.forEach(i => {
+          if (match([i.title, i.content, i.type, (i.tags || []).join(' ')])) {
+            results.push({ tab: 'inbox', label: 'Inbox', title: i.title, sub: i.content, icon: 'inbox' });
+          }
+        });
+        state.tasks.forEach(t => {
+          if (match([t.title, t.priority, (t.tags || []).join(' ')])) {
+            results.push({ tab: 'tasks', label: 'Task', title: t.title, sub: formatFriendlyDate(t.dueDate), icon: 'calendar-check-2' });
+          }
+        });
+        state.poems.forEach(p => {
+          if (match([p.title, p.body, p.status, (p.tags || []).join(' ')])) {
+            results.push({ tab: 'poetry', label: 'Poetry', title: p.title, sub: p.body.replace(/\n/g, ' '), icon: 'feather' });
+          }
+        });
+        state.journal.forEach(j => {
+          if (match([j.title, j.body, j.mood, j.date])) {
+            results.push({ tab: 'journal', label: 'Journal', title: j.title, sub: j.body, icon: 'book-open' });
+          }
+        });
+        state.finance.forEach(f => {
+          if (match([f.title, f.category, f.note, f.amount])) {
+            results.push({ tab: 'finance', label: 'Finance', title: f.title, sub: `${formatCurrency(f.amount)} • ${f.category}`, icon: 'wallet' });
+          }
+        });
+
+        dropdown.classList.remove('hidden');
+
+        if (results.length === 0) {
+          listEl.innerHTML = `<div class="px-3 py-5 text-center text-xs" style="color: var(--text-muted);">No matches for "${escapeHtml(query)}"</div>`;
+          return;
+        }
+
+        listEl.innerHTML = results.slice(0, 8).map(r => `
+          <button type="button" data-search-tab="${r.tab}" class="w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-xl nav-item">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 chip-subtle">
+              <i data-lucide="${r.icon}" class="w-4 h-4" style="color: var(--accent);"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-medium truncate" style="color: var(--text-primary);">${escapeHtml(r.title)}</div>
+              <div class="text-[11px] truncate" style="color: var(--text-muted);">${escapeHtml(r.sub)}</div>
+            </div>
+            <span class="text-[10px] font-medium px-2 py-0.5 rounded-full chip-subtle shrink-0">${r.label}</span>
+          </button>
+        `).join('');
+
+        listEl.querySelectorAll('[data-search-tab]').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.searchTab));
+        });
+
+        lucide.createIcons();
+      }
+
+      function closeSearchDropdown() {
+        document.getElementById('searchDropdown').classList.add('hidden');
+      }
+
+      /* ---------------- QUICK ADD MODAL ---------------- */
+
+      const MODAL_TYPES = [
+        { id: 'inbox', label: 'Inbox' },
+        { id: 'tasks', label: 'Task' },
+        { id: 'poetry', label: 'Poem' },
+        { id: 'journal', label: 'Journal' },
+        { id: 'finance', label: 'Finance' }
+      ];
+
+      function openQuickAddModal(type = 'inbox') {
+        modalType = MODAL_TYPES.some(t => t.id === type) ? type : 'inbox';
+        document.getElementById('quickAddModal').classList.remove('hidden');
+        document.getElementById('modalTitleInput').value = '';
+        renderModalFields();
+        setTimeout(() => document.getElementById('modalTitleInput').focus(), 60);
+      }
+
+      function closeQuickAddModal() {
+        document.getElementById('quickAddModal').classList.add('hidden');
+      }
+
+      function renderModalFields() {
+        const typeButtons = document.getElementById('modalTypeButtons');
+        typeButtons.innerHTML = MODAL_TYPES.map(t => `
+          <button type="button" data-mtype="${t.id}" class="px-3 py-1.5 rounded-xl text-xs font-medium transition ${modalType === t.id ? 'btn-gloss' : 'chip-subtle'}">
+            ${t.label}
+          </button>
+        `).join('');
+
+        typeButtons.querySelectorAll('[data-mtype]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            modalType = btn.dataset.mtype;
+            renderModalFields();
+          });
+        });
+
+        const titleLabel = document.getElementById('modalTitleLabel');
+        const titleInput = document.getElementById('modalTitleInput');
+        const extra = document.getElementById('modalExtraFields');
+        const today = getTodayISO();
+
+        if (modalType === 'inbox') {
+          titleLabel.textContent = 'Title';
+          titleInput.placeholder = 'e.g. Article to read tonight';
+          extra.innerHTML = `
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Type</label>
+                <select id="mInboxKind" class="input-surface w-full px-3 py-2 rounded-xl text-sm">
+                  <option value="note">Note</option>
+                  <option value="link">Link</option>
+                  <option value="contact">Contact</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Tag</label>
+                <input type="text" id="mTags" class="input-surface w-full px-3 py-2 rounded-xl text-sm" placeholder="#read-later" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Details / URL / Phone</label>
+              <textarea id="mBody" rows="3" class="input-surface w-full px-3 py-2 rounded-xl text-sm" placeholder="Paste link, phone number, or quick info…"></textarea>
+            </div>
+          `;
+        } else if (modalType === 'tasks') {
+          titleLabel.textContent = 'Task';
+          titleInput.placeholder = 'e.g. Submit report to Arun';
+          extra.innerHTML = `
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Due date</label>
+                <input type="date" id="mDueDate" value="${today}" class="input-surface w-full px-3 py-2 rounded-xl text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Priority</label>
+                <select id="mPriority" class="input-surface w-full px-3 py-2 rounded-xl text-sm">
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Contact (optional)</label>
+                <input type="text" id="mContact" class="input-surface w-full px-3 py-2 rounded-xl text-sm" placeholder="Ravi • +91…" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Tag</label>
+                <input type="text" id="mTags" class="input-surface w-full px-3 py-2 rounded-xl text-sm" placeholder="#work" />
+              </div>
+            </div>
+          `;
+        } else if (modalType === 'poetry') {
+          titleLabel.textContent = 'Poem Title';
+          titleInput.placeholder = 'e.g. Evening Rain';
+          extra.innerHTML = `
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Status</label>
+                <select id="mPoemStatus" class="input-surface w-full px-3 py-2 rounded-xl text-sm">
+                  <option value="draft">Draft</option>
+                  <option value="finished">Finished</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Tag</label>
+                <input type="text" id="mTags" class="input-surface w-full px-3 py-2 rounded-xl text-sm" placeholder="#night" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Lines</label>
+              <textarea id="mBody" rows="4" required class="input-surface w-full px-3 py-2 rounded-xl text-sm font-serif" placeholder="Write your verse here…"></textarea>
+            </div>
+          `;
+        } else if (modalType === 'journal') {
+          titleLabel.textContent = 'Entry Title';
+          titleInput.placeholder = 'e.g. Quiet Tuesday thoughts';
+          extra.innerHTML = `
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Date</label>
+                <input type="date" id="mDate" value="${today}" class="input-surface w-full px-3 py-2 rounded-xl text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Mood</label>
+                <select id="mMood" class="input-surface w-full px-3 py-2 rounded-xl text-sm">
+                  <option value="Focused">Focused</option>
+                  <option value="Calm">Calm</option>
+                  <option value="Grateful">Grateful</option>
+                  <option value="Tired">Tired</option>
+                  <option value="Reflective">Reflective</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Journal entry</label>
+              <textarea id="mBody" rows="4" required class="input-surface w-full px-3 py-2 rounded-xl text-sm" placeholder="How did today go?"></textarea>
+            </div>
+          `;
+        } else if (modalType === 'finance') {
+          titleLabel.textContent = 'Description';
+          titleInput.placeholder = 'e.g. Lunch at Darshini';
+          extra.innerHTML = `
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Amount (₹)</label>
+                <input type="number" id="mAmount" required min="1" step="any" class="input-surface w-full px-3 py-2 rounded-xl text-sm" placeholder="240" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Type</label>
+                <select id="mKind" class="input-surface w-full px-3 py-2 rounded-xl text-sm">
+                  <option value="expense">Expense</option>
+                  <option value="income">Income</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Category</label>
+                <select id="mCategory" class="input-surface w-full px-3 py-2 rounded-xl text-sm">
+                  <option value="Food">Food</option>
+                  <option value="Travel">Travel</option>
+                  <option value="Bills">Bills</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Health">Health</option>
+                  <option value="Income">Income</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Note</label>
+                <input type="text" id="mNote" class="input-surface w-full px-3 py-2 rounded-xl text-sm" placeholder="UPI / Cash" />
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function normalizeTags(raw) {
+        if (!raw || !raw.trim()) return [];
+        return raw.split(/\s+/).map(t => t.startsWith('#') ? t : '#' + t).slice(0, 4);
+      }
+
+      document.getElementById('quickAddForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('modalTitleInput').value.trim();
+        if (!title) return;
+        const today = getTodayISO();
+        const id = `${modalType}-${Date.now()}`;
+
+        if (modalType === 'inbox') {
+          state.inbox.unshift({
+            id,
+            type: document.getElementById('mInboxKind').value,
+            title,
+            content: document.getElementById('mBody').value.trim() || 'No extra details.',
+            tags: normalizeTags(document.getElementById('mTags').value),
+            pinned: false,
+            date: today
+          });
+        } else if (modalType === 'tasks') {
+          state.tasks.unshift({
+            id,
+            title,
+            dueDate: document.getElementById('mDueDate').value || today,
+            priority: document.getElementById('mPriority').value,
+            done: false,
+            contact: (document.getElementById('mContact') ? document.getElementById('mContact').value.trim() : ''),
+            tags: normalizeTags(document.getElementById('mTags').value)
+          });
+        } else if (modalType === 'poetry') {
+          state.poems.unshift({
+            id,
+            title,
+            body: document.getElementById('mBody').value.trim(),
+            tags: normalizeTags(document.getElementById('mTags').value),
+            status: document.getElementById('mPoemStatus').value,
+            date: today
+          });
+        } else if (modalType === 'journal') {
+          state.journal.unshift({
+            id,
+            title,
+            body: document.getElementById('mBody').value.trim(),
+            mood: document.getElementById('mMood').value,
+            date: document.getElementById('mDate').value || today
+          });
+        } else if (modalType === 'finance') {
+          const amt = Number(document.getElementById('mAmount').value) || 0;
+          state.finance.unshift({
+            id,
+            title,
+            amount: amt,
+            kind: document.getElementById('mKind').value,
+            category: document.getElementById('mCategory').value,
+            date: today,
+            note: document.getElementById('mNote').value.trim() || 'Manual'
+          });
+        }
+
+        saveState();
+        closeQuickAddModal();
+        renderAll();
+        showToast('Saved to ' + MODAL_TYPES.find(t => t.id === modalType).label);
+      });
+
+      /* ---------------- GLOBAL EVENTS ---------------- */
+
+      document.getElementById('brandHomeBtn').addEventListener('click', () => switchTab('today'));
+      document.getElementById('sidebarThemeToggle').addEventListener('click', toggleTheme);
+      document.getElementById('headerThemeToggle').addEventListener('click', toggleTheme);
+      document.getElementById('openQuickAddHeader').addEventListener('click', () => openQuickAddModal(state.activeTab === 'today' ? 'inbox' : state.activeTab));
+      document.getElementById('openQuickAddSidebar').addEventListener('click', () => openQuickAddModal(state.activeTab === 'today' ? 'inbox' : state.activeTab));
+      document.getElementById('closeQuickAddBtn').addEventListener('click', closeQuickAddModal);
+      document.getElementById('cancelQuickAddBtn').addEventListener('click', closeQuickAddModal);
+
+      const receiptLb = document.getElementById('receiptLightbox');
+      const closeLbBtn = document.getElementById('closeReceiptLightboxBtn');
+      if (closeLbBtn && receiptLb) closeLbBtn.addEventListener('click', () => receiptLb.classList.add('hidden'));
+      if (receiptLb) receiptLb.addEventListener('click', (e) => { if (e.target.id === 'receiptLightbox') receiptLb.classList.add('hidden'); });
+
+      document.getElementById('quickAddModal').addEventListener('click', (e) => {
+        if (e.target.id === 'quickAddModal') closeQuickAddModal();
+      });
+
+      const searchInput = document.getElementById('globalSearchInput');
+      searchInput.addEventListener('input', (e) => performSearch(e.target.value));
+      searchInput.addEventListener('focus', (e) => {
+        if (e.target.value.trim()) performSearch(e.target.value);
+      });
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#globalSearchInput') && !e.target.closest('#searchDropdown') && !e.target.closest('#clearSearchBtn')) {
+          closeSearchDropdown();
+          closeSyncModal();
+          const lb = document.getElementById('receiptLightbox'); if (lb) lb.classList.add('hidden');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === 'Escape') {
+          closeQuickAddModal();
+          closeSearchDropdown();
+        }
+      });
+
+      /* ---------------- FUNCTION 8: SYNC, BACKUP & GOOGLE SETUP ---------------- */
+      const FIREBASE_GOOGLE_BLUEPRINT = `// LifeHub Free Google Sync Setup (Firebase Spark + Drive + Contacts)
+// 1. Create a free project at console.firebase.google.com
+// 2. Enable Authentication -> Google Sign-In & Firestore Database
+// 3. Enable Google Drive API + People (Contacts) API in Google Cloud Console
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, doc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const app = initializeApp({
+  apiKey: 'AIzaSyBn1NXHtSqlyytovWvKU7xz8FTDQkW3Qc8',
+  authDomain: 'althaf-lifehub.firebaseapp.com',
+  projectId: 'althaf-lifehub'
+});
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+export async function signInAndSync(state, onRemoteUpdate) {
+  const provider = new GoogleAuthProvider();
+  provider.addScope('https://www.googleapis.com/auth/drive.file');       // /MyLifeHub media
+  provider.addScope('https://www.googleapis.com/auth/calendar.events');  // Two-way Calendar
+  provider.addScope('https://www.googleapis.com/auth/contacts.readonly');// Contact lookup
+  const { user } = await signInWithPopup(auth, provider);
+  const ref = doc(db, 'lifehub_users', user.uid);
+  onSnapshot(ref, (snap) => { if (snap.exists()) onRemoteUpdate(snap.data()); });
+  return { saveCloud: (next) => setDoc(ref, next, { merge: true }) };
+}`;
+
+      function updateBackupStats() {
+        const el = document.getElementById('backupStatsText');
+        if (!el) return;
+        const total = state.inbox.length + state.tasks.length + state.poems.length + state.journal.length + state.finance.length;
+        el.textContent = `${total} total items`;
+      }
+
+      function openSyncModal() {
+        const m = document.getElementById('syncModal');
+        const pre = document.getElementById('firebaseSnippetPre');
+        if (pre) pre.textContent = FIREBASE_GOOGLE_BLUEPRINT;
+        updateBackupStats();
+        if (m) m.classList.remove('hidden');
+        lucide.createIcons();
+      }
+
+      function closeSyncModal() {
+        const m = document.getElementById('syncModal');
+        if (m) m.classList.add('hidden');
+        resetArmed = false;
+        const rb = document.getElementById('resetDemoBtn');
+        if (rb) rb.textContent = 'Reset demo data';
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      let resetArmed = false;
+      const openSyncSidebar = document.getElementById('openSyncModalSidebar');
+      const openSyncHeader = document.getElementById('openSyncModalHeader');
+      const closeSyncBtn = document.getElementById('closeSyncModalBtn');
+      const syncModalEl = document.getElementById('syncModal');
+      if (openSyncSidebar) openSyncSidebar.addEventListener('click', openSyncModal);
+      if (openSyncHeader) openSyncHeader.addEventListener('click', openSyncModal);
+      if (closeSyncBtn) closeSyncBtn.addEventListener('click', closeSyncModal);
+      if (syncModalEl) syncModalEl.addEventListener('click', (e) => { if (e.target.id === 'syncModal') closeSyncModal(); });
+
+      const exportJsonBtn = document.getElementById('exportJsonBtn');
+      if (exportJsonBtn) {
+        exportJsonBtn.addEventListener('click', () => {
+          downloadFile(`lifehub-backup-${getTodayISO()}.json`, JSON.stringify(state, null, 2), 'application/json');
+          showToast('Backup JSON downloaded');
+        });
+      }
+
+      const importJsonInput = document.getElementById('importJsonInput');
+      if (importJsonInput) {
+        importJsonInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || '{}'));
+              if (parsed && Array.isArray(parsed.inbox) && Array.isArray(parsed.tasks)) {
+                state = { ...createDefaultState(), ...parsed };
+                saveState(true);
+                renderAll();
+                updateBackupStats();
+                showToast('Backup restored successfully');
+              } else {
+                showToast('Invalid LifeHub backup file');
+              }
+            } catch (err) {
+              showToast('Could not read JSON file');
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      const exportCsvBtn = document.getElementById('exportFinanceCsvBtn');
+      if (exportCsvBtn) {
+        exportCsvBtn.addEventListener('click', () => {
+          const header = 'Date,Description,Amount,Type,Category,Note';
+          const rows = state.finance.map(f =>
+            [f.date, `"${String(f.title || '').replace(/"/g, '""')}"`, f.amount, f.kind, f.category, `"${String(f.note || '').replace(/"/g, '""')}"`].join(',')
+          );
+          downloadFile(`lifehub-finance-${getTodayISO()}.csv`, [header, ...rows].join('\n'), 'text/csv');
+          showToast('Finance CSV downloaded');
+        });
+      }
+
+      const copyFbBtn = document.getElementById('copyFirebaseSnippetBtn');
+      if (copyFbBtn) {
+        copyFbBtn.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(FIREBASE_GOOGLE_BLUEPRINT).then(() => showToast('Google sync snippet copied')).catch(() => showToast('Select & copy manually'));
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = FIREBASE_GOOGLE_BLUEPRINT;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); showToast('Google sync snippet copied'); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      }
+
+      const resetBtn = document.getElementById('resetDemoBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (!resetArmed) {
+            resetArmed = true;
+            resetBtn.textContent = 'Click again to confirm';
+            return;
+          }
+          state = createDefaultState();
+          saveState(true);
+          resetArmed = false;
+          resetBtn.textContent = 'Reset demo data';
+          closeSyncModal();
+          renderAll();
+          showToast('Demo data restored');
+        });
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderNavigation();
+        renderView();
+        lucide.createIcons();
+      }
+
+      renderAll();
+    })();
+  </script>
+
+  <!-- Live Firebase Google Auth + Firestore Real-Time Sync (althaf-lifehub) -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+    import { getFirestore, doc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBn1NXHtSqlyytovWvKU7xz8FTDQkW3Qc8",
+      authDomain: "althaf-lifehub.firebaseapp.com",
+      projectId: "althaf-lifehub",
+      storageBucket: "althaf-lifehub.firebasestorage.app",
+      messagingSenderId: "786262362772",
+      appId: "1:786262362772:web:6b6e2e245bc4df63b98281",
+      measurementId: "G-BYBFJYGM4W"
+    };
+
+    const toast = (m) => { if (window.LifeHubToast) window.LifeHubToast(m); };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      let currentUser = null;
+      let unsubscribeSnap = null;
+      let isApplyingRemote = false;
+
+      function updateAuthUI(user) {
+        const statusEl = document.getElementById('cloudUserStatus');
+        const inBtn = document.getElementById('googleSignInBtn');
+        const outBtn = document.getElementById('googleSignOutBtn');
+        const syncText = document.getElementById('sidebarSyncText');
+        if (user) {
+          if (statusEl) statusEl.textContent = `Signed in as ${user.displayName || user.email} • Live sync ON`;
+          if (inBtn) inBtn.classList.add('hidden');
+          if (outBtn) outBtn.classList.remove('hidden');
+          if (syncText) syncText.textContent = 'Synced';
+        } else {
+          if (statusEl) statusEl.textContent = 'Project: althaf-lifehub • Not signed in yet';
+          if (inBtn) inBtn.classList.remove('hidden');
+          if (outBtn) outBtn.classList.add('hidden');
+          if (syncText) syncText.textContent = 'Local';
+        }
+      }
+
+      onAuthStateChanged(auth, (user) => {
+        currentUser = user;
+        updateAuthUI(user);
+        if (unsubscribeSnap) { unsubscribeSnap(); unsubscribeSnap = null; }
+        if (user) {
+          const ref = doc(db, 'lifehub_users', user.uid, 'data', 'main');
+          let firstSnap = true;
+          unsubscribeSnap = onSnapshot(ref, (snap) => {
+            if (snap.exists() && !snap.metadata.hasPendingWrites) {
+              isApplyingRemote = true;
+              if (window.LifeHubApplyRemoteState) window.LifeHubApplyRemoteState(snap.data());
+              setTimeout(() => { isApplyingRemote = false; }, 120);
+            } else if (firstSnap && !snap.exists() && window.LifeHubGetState) {
+              setDoc(ref, { ...window.LifeHubGetState(), updatedAt: Date.now() }, { merge: true }).catch(() => {});
+            }
+            firstSnap = false;
+          }, (err) => {
+            console.warn('Firestore snapshot error:', err);
+          });
+        }
+      });
+
+      window.LifeHubCloud = {
+        isSignedIn: () => !!currentUser,
+        signIn: async () => {
+          try {
+            const provider = new GoogleAuthProvider();
+            await signInWithPopup(auth, provider);
+            toast('Signed in with Google — live sync active');
+          } catch (err) {
+            const code = err && err.code ? err.code : '';
+            if (code === 'auth/unauthorized-domain') {
+              toast('Deploy to althaf-lifehub.web.app or authorize this domain in Firebase Auth');
+            } else {
+              toast('Sign-in popup blocked or unavailable in preview');
+            }
+          }
+        },
+        signOut: async () => {
+          try {
+            await signOut(auth);
+            toast('Signed out — local mode active');
+          } catch (err) {
+            toast('Could not sign out');
+          }
+        },
+        pushState: async (stateObj) => {
+          if (!currentUser || isApplyingRemote) return;
+          try {
+            const ref = doc(db, 'lifehub_users', currentUser.uid, 'data', 'main');
+            await setDoc(ref, { ...stateObj, updatedAt: Date.now() }, { merge: true });
+          } catch (err) {
+            console.warn('Firestore write failed:', err);
+          }
+        }
+      };
+    } catch (err) {
+      console.warn('Firebase init skipped:', err);
+    }
+  </script>
+</body>
+</html>
