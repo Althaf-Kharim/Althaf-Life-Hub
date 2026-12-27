@@ -340,6 +340,44 @@
       width: 100%;
       border-radius: 999px;
     }
+
+    /* Swipe-to-act rows (Tasks & default mobile gestures) */
+    .swipe-row {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0.75rem;
+      touch-action: pan-y;
+    }
+    .swipe-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+    }
+    .swipe-card {
+      position: relative;
+      z-index: 1;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .swipe-card.dragging {
+      transition: none;
+    }
+    .tab-swipe-in {
+      animation: tabSwipeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes tabSwipeIn {
+      from { opacity: 0.55; transform: translateX(var(--swipe-dir, 14px)); }
+      to { opacity: 1; transform: translateX(0); }
+    }
   </style>
 </head>
 <body class="antialiased">
@@ -366,7 +404,7 @@
               <div class="text-[11px]" style="color: var(--text-muted);">Personal Notes &amp; OS</div>
             </div>
           </button>
-          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full" style="background: var(--mint-soft); color: var(--accent-2); border: 1px solid color-mix(in srgb, var(--accent-2) 28%, transparent);">v1.1</span>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full" style="background: var(--mint-soft); color: var(--accent-2); border: 1px solid color-mix(in srgb, var(--accent-2) 28%, transparent);">v1.2</span>
         </div>
 
         <!-- Primary Navigation -->
@@ -437,6 +475,11 @@
 
           <!-- Right Actions -->
           <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="headerGoogleBtn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl chip-subtle text-xs font-medium shrink-0 hover:opacity-90 transition" title="Sign in with Google for cloud sync" aria-label="Google account sign in">
+              <span id="headerGoogleAvatar" class="w-4 h-4 rounded-full inline-flex items-center justify-center shrink-0 overflow-hidden text-[10px] font-bold" style="background: #ffffff; color: #111827;">G</span>
+              <span id="headerGoogleLabel" class="hidden sm:inline">Sign in</span>
+              <span id="headerSyncDot" class="hidden w-1.5 h-1.5 rounded-full" style="background: var(--accent-2);"></span>
+            </button>
             <button type="button" id="openSyncModalHeader" class="md:hidden p-2 rounded-xl chip-subtle" title="Sync & Backup" aria-label="Sync and backup">
               <i data-lucide="cloud" class="w-4 h-4" style="color: var(--accent);"></i>
             </button>
@@ -585,9 +628,10 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 px-4 py-2.5 rounded-xl text-sm font-medium shadow-2xl flex items-center gap-2 fade-in surface-card" style="border-color: var(--border-strong);">
-    <i data-lucide="sparkles" class="w-4 h-4" style="color: var(--accent-2);"></i>
+  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 px-4 py-2.5 rounded-xl text-sm font-medium shadow-2xl flex items-center gap-2.5 fade-in surface-card" style="border-color: var(--border-strong);">
+    <i data-lucide="sparkles" class="w-4 h-4 shrink-0" style="color: var(--accent-2);"></i>
     <span id="toastText" style="color: var(--text-primary);">Saved</span>
+    <button type="button" id="toastUndoBtn" class="hidden ml-1 px-2.5 py-0.5 rounded-lg text-xs font-semibold transition" style="background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent);">Undo</button>
   </div>
 
   <script>
@@ -1309,12 +1353,37 @@
         { id: 'finance', label: 'Finance', shortLabel: 'Finance', icon: 'wallet' }
       ];
 
-      function showToast(msg) {
+      let toastUndoFn = null;
+      function haptic(ms = 10) {
+        try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+      }
+
+      function showToast(msg, onUndo) {
         const el = document.getElementById('toast');
+        const undoBtn = document.getElementById('toastUndoBtn');
         document.getElementById('toastText').textContent = msg;
+        toastUndoFn = typeof onUndo === 'function' ? onUndo : null;
+        if (undoBtn) undoBtn.classList.toggle('hidden', !toastUndoFn);
         el.classList.remove('hidden');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+        toastTimer = setTimeout(() => {
+          el.classList.add('hidden');
+          toastUndoFn = null;
+        }, toastUndoFn ? 4500 : 2600);
+      }
+
+      const undoBtnEl = document.getElementById('toastUndoBtn');
+      if (undoBtnEl) {
+        undoBtnEl.addEventListener('click', () => {
+          if (toastUndoFn) {
+            const fn = toastUndoFn;
+            toastUndoFn = null;
+            fn();
+            haptic(12);
+          }
+          document.getElementById('toast').classList.add('hidden');
+          clearTimeout(toastTimer);
+        });
       }
 
       function applyTheme() {
@@ -1775,7 +1844,18 @@
       function renderTaskRow(task) {
         const priorityColor = task.priority === 'high' ? 'var(--accent-rose)' : task.priority === 'medium' ? 'var(--accent-amber)' : 'var(--accent-2)';
         return `
-          <div class="flex items-start gap-3 p-3 rounded-xl border transition" style="background: var(--bg-subtle); border-color: var(--border);">
+          <div class="swipe-row" data-swipe-task="${task.id}">
+            <div class="swipe-bg" style="background: linear-gradient(90deg, color-mix(in srgb, var(--accent-2) 26%, transparent) 0%, transparent 45%, transparent 55%, color-mix(in srgb, var(--accent-rose) 28%, transparent) 100%);">
+              <span class="inline-flex items-center gap-1" style="color: var(--accent-2);">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                ${task.done ? 'Reopen' : 'Done'}
+              </span>
+              <span class="inline-flex items-center gap-1" style="color: var(--accent-rose);">
+                Delete
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <div class="swipe-card flex items-start gap-3 p-3 rounded-xl border transition" style="background: var(--bg-subtle); border-color: var(--border);">
             <button type="button" data-toggle-task="${task.id}" class="w-5 h-5 mt-0.5 rounded-md border flex items-center justify-center shrink-0 transition"
               style="border-color: ${task.done ? 'var(--accent-2)' : 'var(--text-muted)'}; background: ${task.done ? 'var(--accent-2)' : 'transparent'}; color: #060911;"
               aria-label="Toggle task">
@@ -1807,6 +1887,7 @@
               <button type="button" data-delete-item="tasks:${task.id}" class="p-1.5 rounded-lg opacity-50 hover:opacity-100 transition" style="color: var(--text-secondary);" title="Delete">
                 <i data-lucide="trash-2" class="w-4 h-4"></i>
               </button>
+            </div>
             </div>
           </div>
         `;
@@ -3405,13 +3486,106 @@ function parseBankAlerts() {
           btn.addEventListener('click', () => {
             const [bucket, id] = btn.dataset.deleteItem.split(':');
             if (Array.isArray(state[bucket])) {
+              const idx = state[bucket].findIndex(x => x.id === id);
+              if (idx === -1) return;
+              const removed = state[bucket][idx];
+              const savedAudio = sessionAudioUrls[id];
               state[bucket] = state[bucket].filter(x => x.id !== id);
               delete sessionAudioUrls[id];
+              haptic(14);
               saveState();
               renderAll();
-              showToast('Deleted');
+              showToast('Deleted', () => {
+                if (!Array.isArray(state[bucket])) return;
+                const copy = state[bucket].slice();
+                copy.splice(Math.min(idx, copy.length), 0, removed);
+                state[bucket] = copy;
+                if (savedAudio) sessionAudioUrls[id] = savedAudio;
+                saveState();
+                renderAll();
+                showToast('Restored');
+              });
             }
           });
+        });
+
+        // Attach swipe-to-complete / swipe-to-delete listeners on task rows
+        document.querySelectorAll('[data-swipe-task]').forEach(row => {
+          const card = row.querySelector('.swipe-card');
+          const bg = row.querySelector('.swipe-bg');
+          if (!card || !bg) return;
+          const taskId = row.dataset.swipeTask;
+          let startX = 0, startY = 0, dx = 0, tracking = false, horizontal = false;
+
+          row.addEventListener('touchstart', (e) => {
+            if (e.target.closest('button, a, input, textarea')) return;
+            const t = e.touches[0];
+            startX = t.clientX;
+            startY = t.clientY;
+            dx = 0;
+            tracking = true;
+            horizontal = false;
+            card.classList.add('dragging');
+          }, { passive: true });
+
+          row.addEventListener('touchmove', (e) => {
+            if (!tracking) return;
+            const t = e.touches[0];
+            const mx = t.clientX - startX;
+            const my = t.clientY - startY;
+            if (!horizontal) {
+              if (Math.abs(my) > Math.abs(mx) && Math.abs(my) > 10) {
+                tracking = false;
+                card.classList.remove('dragging');
+                return;
+              }
+              if (Math.abs(mx) > 10) horizontal = true;
+            }
+            if (!horizontal) return;
+            dx = Math.max(-110, Math.min(110, mx));
+            card.style.transform = `translateX(${dx}px)`;
+            bg.style.opacity = Math.min(1, Math.abs(dx) / 55);
+          }, { passive: true });
+
+          const endSwipe = () => {
+            if (!tracking) return;
+            tracking = false;
+            card.classList.remove('dragging');
+            if (horizontal && dx > 68) {
+              const task = state.tasks.find(t => t.id === taskId);
+              if (task) {
+                task.done = !task.done;
+                haptic(14);
+                saveState();
+                renderAll();
+                showToast(task.done ? 'Task completed' : 'Task reopened');
+                return;
+              }
+            } else if (horizontal && dx < -68) {
+              const idx = state.tasks.findIndex(t => t.id === taskId);
+              if (idx !== -1) {
+                const removed = state.tasks[idx];
+                state.tasks = state.tasks.filter(t => t.id !== taskId);
+                haptic(18);
+                saveState();
+                renderAll();
+                showToast('Task deleted', () => {
+                  const copy = state.tasks.slice();
+                  copy.splice(Math.min(idx, copy.length), 0, removed);
+                  state.tasks = copy;
+                  saveState();
+                  renderAll();
+                  showToast('Task restored');
+                });
+                return;
+              }
+            }
+            card.style.transform = '';
+            bg.style.opacity = '0';
+          };
+
+          row.addEventListener('touchend', endSwipe, { passive: true });
+          row.addEventListener('touchcancel', endSwipe, { passive: true });
         });
       }
 
@@ -3947,6 +4121,75 @@ export async function signInAndSync(state, onRemoteUpdate) {
         lucide.createIcons();
       }
 
+      // Header Google Account button
+      const headerGoogleBtn = document.getElementById('headerGoogleBtn');
+      if (headerGoogleBtn) {
+        headerGoogleBtn.addEventListener('click', () => {
+          if (window.LifeHubCloud && window.LifeHubCloud.isSignedIn && window.LifeHubCloud.isSignedIn()) {
+            const syncModal = document.getElementById('syncModal');
+            if (syncModal) {
+              syncModal.classList.remove('hidden');
+              lucide.createIcons();
+            }
+          } else if (window.LifeHubCloud && window.LifeHubCloud.signIn) {
+            window.LifeHubCloud.signIn();
+          } else {
+            const syncModal = document.getElementById('syncModal');
+            if (syncModal) syncModal.classList.remove('hidden');
+            showToast('Cloud sync loading — try again in a second');
+          }
+        });
+      }
+
+      // Horizontal swipe gesture between main tabs on mobile/touch
+      const mainSwipeArea = document.querySelector('main');
+      if (mainSwipeArea) {
+        let sx = 0, sy = 0, active = false;
+        mainSwipeArea.addEventListener('touchstart', (e) => {
+          if (e.target.closest('.swipe-row, input, textarea, select, [contenteditable="true"], .overflow-x-auto')) {
+            active = false;
+            return;
+          }
+          const t = e.touches[0];
+          sx = t.clientX;
+          sy = t.clientY;
+          active = true;
+        }, { passive: true });
+
+        mainSwipeArea.addEventListener('touchend', (e) => {
+          if (!active) return;
+          active = false;
+          const t = e.changedTouches[0];
+          const dx = t.clientX - sx;
+          const dy = t.clientY - sy;
+          if (Math.abs(dx) < 75 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
+          const idx = NAV_ITEMS.findIndex(n => n.id === state.activeTab);
+          if (idx === -1) return;
+          const nextIdx = dx < 0 ? idx + 1 : idx - 1;
+          if (nextIdx < 0 || nextIdx >= NAV_ITEMS.length) return;
+          haptic(10);
+          switchTab(NAV_ITEMS[nextIdx].id);
+          const vc = document.getElementById('viewContainer');
+          if (vc) {
+            vc.style.setProperty('--swipe-dir', dx < 0 ? '20px' : '-20px');
+            vc.classList.remove('tab-swipe-in');
+            void vc.offsetWidth;
+            vc.classList.add('tab-swipe-in');
+          }
+        }, { passive: true });
+      }
+
+      // Default Escape key closes open modals & search dropdown
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          ['quickAddModal', 'syncModal', 'receiptLightbox'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+          });
+          closeSearchDropdown();
+        }
+      });
+
       renderAll();
     })();
   </script>
@@ -3983,16 +4226,40 @@ export async function signInAndSync(state, onRemoteUpdate) {
         const inBtn = document.getElementById('googleSignInBtn');
         const outBtn = document.getElementById('googleSignOutBtn');
         const syncText = document.getElementById('sidebarSyncText');
+        const hLabel = document.getElementById('headerGoogleLabel');
+        const hAvatar = document.getElementById('headerGoogleAvatar');
+        const hDot = document.getElementById('headerSyncDot');
+        const hBtn = document.getElementById('headerGoogleBtn');
         if (user) {
           if (statusEl) statusEl.textContent = `Signed in as ${user.displayName || user.email} • Live sync ON`;
           if (inBtn) inBtn.classList.add('hidden');
           if (outBtn) outBtn.classList.remove('hidden');
           if (syncText) syncText.textContent = 'Synced';
+          if (hLabel) hLabel.textContent = (user.displayName || 'Account').split(' ')[0];
+          if (hDot) hDot.classList.remove('hidden');
+          if (hBtn) hBtn.title = `Signed in as ${user.displayName || user.email} — tap for sync options`;
+          if (hAvatar) {
+            if (user.photoURL) {
+              hAvatar.innerHTML = `<img src="${user.photoURL}" alt="" class="w-full h-full object-cover" referrerpolicy="no-referrer" />`;
+            } else {
+              hAvatar.textContent = (user.displayName || user.email || 'A').charAt(0).toUpperCase();
+              hAvatar.style.background = 'var(--accent)';
+              hAvatar.style.color = '#060911';
+            }
+          }
         } else {
           if (statusEl) statusEl.textContent = 'Project: althaf-lifehub • Not signed in yet';
           if (inBtn) inBtn.classList.remove('hidden');
           if (outBtn) outBtn.classList.add('hidden');
           if (syncText) syncText.textContent = 'Local';
+          if (hLabel) hLabel.textContent = 'Sign in';
+          if (hDot) hDot.classList.add('hidden');
+          if (hBtn) hBtn.title = 'Sign in with Google for cloud sync';
+          if (hAvatar) {
+            hAvatar.textContent = 'G';
+            hAvatar.style.background = '#ffffff';
+            hAvatar.style.color = '#111827';
+          }
         }
       }
 

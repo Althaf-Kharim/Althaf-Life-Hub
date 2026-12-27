@@ -6,6 +6,14 @@
 - Undo action inside the toast notification (4.5s window) restoring deleted tasks, inbox notes, poems, journal logs, and finance entries.
 - Default `Escape` keyboard shortcut to close open modals and search dropdown.
 
+## [1.2.0] - 2026-12-28
+### Added
+- Visible Google Account sign-in / profile avatar button in the sticky top header (desktop & mobile) synced live with Firebase Auth.
+- Horizontal swipe gestures on mobile to switch between all 6 main tabs with subtle haptic feedback.
+- Swipe-to-act on task rows (swipe right to complete/reopen, swipe left to delete).
+- Undo action inside the toast notification (4.5s window) restoring deleted tasks, inbox notes, poems, journal logs, and finance entries.
+- Default `Escape` keyboard shortcut to close open modals and search dropdown.
+
 ## [1.1.1] - 2026-12-28
 ### Added
 - Automated Firebase Hosting deployment via GitHub Actions (`.github/workflows/firebase-hosting.yml`) on every push to `main` using `FIREBASE_SERVICE_ACCOUNT`.
@@ -44,6 +52,7 @@ All notable changes to **LifeHub** (`https://althaf-lifehub.web.app`) are docume
 - Deployed live to Firebase Hosting (`althaf-lifehub`, Spark free tier) at `https://althaf-lifehub.web.app`.
 - Published owner-only Firestore rules (`request.auth.uid == userId`).
 - Added `.gitignore` to exclude `firebase-debug.log` and `.firebase/` before pushing cleanly to `Althaf-Kharim/Althaf-Life-Hub`.
+
 
 
 
